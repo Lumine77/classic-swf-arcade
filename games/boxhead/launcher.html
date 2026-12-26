@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>僵尸危机系列 — Classic SWF Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/game-shell.css" />
+  <link rel="stylesheet" href="boxhead-ui.css" />
+</head>
+<body>
+  <div class="shell-layout">
+    <header class="shell-topbar">
+      <a href="../../index.html" class="shell-back" id="btn-back-arcade">← 返回游戏大厅</a>
+      <span class="shell-title" id="shell-game-title">僵尸危机</span>
+
+      <nav class="shell-ver-bar" aria-label="切换僵尸危机版本">
+        <a href="?ver=5" class="ver-pill" data-ver="5" id="switch-ver-5">5代 · The Rooms</a>
+        <a href="?ver=4" class="ver-pill" data-ver="4" id="switch-ver-4">4代 · More Rooms</a>
+        <a href="?ver=3" class="ver-pill" data-ver="3" id="switch-ver-3">3代 · 2Play 双人</a>
+        <a href="?ver=6" class="ver-pill" data-ver="6" id="switch-ver-6">6代 · Nightmare</a>
+        <a href="?ver=xmas" class="ver-pill" data-ver="xmas" id="switch-ver-xmas">圣诞版 · X-MAS</a>
+        <a href="?ver=7" class="ver-pill" data-ver="7" id="switch-ver-7">7代 · Biever&amp;Baby</a>
+      </nav>
+
+      <div class="shell-tools">
+        <button type="button" class="tool-btn" id="btn-mute">🔊 音效开</button>
+        <button type="button" class="tool-btn" id="btn-controls-help">⌨ 操作说明</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <main class="shell-stage" id="shell-stage">
+      <div class="stage-frame" id="stage-frame">
+        <canvas id="game-canvas" width="640" height="480"></canvas>
+        <div id="ui-overlay"></div>
+      </div>
+    </main>
+
+    <aside class="controls-drawer hidden" id="controls-drawer"></aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const ver = (params.get('ver') || '3').toLowerCase();
+
+    const META = {
+      '5': {
+        title: '僵尸危机 5 — BOXHEAD THE ROOMS',
+        era: 'classic', w: 640, h: 480,
+        help: `<h3>僵尸危机 5（The Rooms）操作</h3>
+          <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动与8方向瞄准</p>
+          <p><kbd>Space</kbd> 射击 / 投掷 / 放置</p>
+          <p><kbd>1</kbd>–<kbd>8</kbd> 切换武器（共 8 种）</p>
+          <p><kbd>P</kbd> 静默暂停 / 继续</p>`,
+      },
+      '4': {
+        title: '僵尸危机 4 — BOXHEAD MORE ROOMS (v1.1)',
+        era: 'classic', w: 640, h: 480,
+        help: `<h3>僵尸危机 4（More Rooms）操作</h3>
+          <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动与8方向瞄准</p>
+          <p><kbd>Space</kbd> 射击 / 投掷 / 放置（C4 可用 <kbd>E</kbd>/<kbd>Shift</kbd> 或换弹引爆）</p>
+          <p><kbd>1</kbd>–<kbd>0</kbd> 切换 10 种武器</p>
+          <p><kbd>P</kbd> 暂停并查看 3–125 升级表</p>`,
+      },
+      '3': {
+        title: '僵尸危机 3 — BOXHEAD 2PLAY ROOMS',
+        era: 'classic', w: 640, h: 480,
+        help: `<h3>僵尸危机 3（2Play Rooms）操作</h3>
+          <p><b>P1</b>：<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> 移动，<kbd>/</kbd>（单人亦可用 <kbd>Space</kbd>）射击，<kbd>,</kbd>/<kbd>.</kbd> 切枪</p>
+          <p><b>P2</b>：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，<kbd>Space</kbd> 射击，<kbd>Q</kbd>/<kbd>E</kbd> 切枪</p>
+          <p><b>通用</b>：单人模式 <kbd>1</kbd>–<kbd>0</kbd> 直选武器，<kbd>P</kbd> 暂停与查看升级表（可在菜单 CONTROLS 自由改键）</p>`,
+      },
+      '6': {
+        title: '僵尸危机 6 — BOXHEAD THE NIGHTMARE (Bambo & Binny)',
+        era: 'nightmare', w: 960, h: 600,
+        help: `<h3>僵尸危机 6（Nightmare）操作</h3>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键 移动</p>
+          <p><b>鼠标</b> 360° 瞄准，<b>左键</b> 射击 / 放置炮塔或墙体</p>
+          <p><kbd>1</kbd>–<kbd>6</kbd> / <b>滚轮</b> / <kbd>Z</kbd><kbd>X</kbd> / <kbd>Q</kbd><kbd>E</kbd> 切换武器</p>
+          <p><kbd>P</kbd> 或顶部按钮 暂停</p>`,
+      },
+      'xmas': {
+        title: '僵尸危机圣诞版 — BOXHEAD THE NIGHTMARE (X-MAS v2.2)',
+        era: 'nightmare', w: 960, h: 600,
+        help: `<h3>僵尸危机圣诞版（X-MAS）操作</h3>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 45° 等距视角移动</p>
+          <p><b>鼠标</b> 360° 瞄准，<b>左键</b> 射击 / 放置</p>
+          <p><kbd>1</kbd>–<kbd>6</kbd> / <b>滚轮</b> / <kbd>Z</kbd><kbd>X</kbd> / <kbd>Q</kbd><kbd>E</kbd> 切换武器</p>
+          <p><kbd>P</kbd> 暂停</p>`,
+      },
+      '7': {
+        title: '僵尸危机 7 — BOXHEAD THE NIGHTMARE (Biever & Baby v3.94)',
+        era: 'nightmare', w: 960, h: 600,
+        help: `<h3>僵尸危机 7（Nightmare v3.94）操作</h3>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动，<b>鼠标</b> 360° 瞄准，<b>左键</b> 射击</p>
+          <p><kbd>1</kbd>–<kbd>6</kbd> / <b>滚轮</b> / <kbd>Z</kbd><kbd>X</kbd> / <kbd>Q</kbd><kbd>E</kbd> 切换装备栏武器</p>
+          <p>战前可在 Customize 界面用金币购买生命、升级角色与配置 6 格装备</p>`,
+      },
+    };
+
+    const cfg = META[ver] || META['3'];
+    document.title = `${cfg.title} — Classic SWF Arcade`;
+    document.getElementById('shell-game-title').textContent = cfg.title;
+    document.querySelectorAll('.ver-pill').forEach((el) => {
+      if (el.dataset.ver === (META[ver] ? ver : '3')) el.classList.add('active');
+    });
+
+    const drawer = document.getElementById('controls-drawer');
+    drawer.innerHTML = cfg.help;
+    document.getElementById('btn-controls-help').addEventListener('click', () => {
+      drawer.classList.toggle('hidden');
+    });
+
+    const canvas = document.getElementById('game-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+    const shellStage = document.getElementById('shell-stage');
+    const overlay = document.getElementById('ui-overlay');
+
+    canvas.width = cfg.w;
+    canvas.height = cfg.h;
+
+    function fitStage() {
+      const pad = 16;
+      const availW = Math.max(320, shellStage.clientWidth - pad);
+      const availH = Math.max(240, shellStage.clientHeight - pad);
+      const scale = Math.min(availW / cfg.w, availH / cfg.h);
+      const rw = Math.floor(cfg.w * scale);
+      const rh = Math.floor(cfg.h * scale);
+      stageFrame.style.width = `${rw}px`;
+      stageFrame.style.height = `${rh}px`;
+      canvas.style.width = `${rw}px`;
+      canvas.style.height = `${rh}px`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) {
+        stageFrame.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.();
+      }
+    });
+
+    const muteBtn = document.getElementById('btn-mute');
+    let activeApp = null;
+
+    function syncMuteBtn(muted) {
+      muteBtn.textContent = muted ? '🔇 音效关' : '🔊 音效开';
+    }
+    syncMuteBtn(localStorage.getItem('arcade_muted') === '1');
+    muteBtn.addEventListener('click', () => {
+      if (activeApp && activeApp.sound) {
+        syncMuteBtn(activeApp.sound.toggleMute());
+      } else {
+        const next = localStorage.getItem('arcade_muted') !== '1';
+        localStorage.setItem('arcade_muted', next ? '1' : '0');
+        syncMuteBtn(next);
+      }
+    });
+
+    // Boot the appropriate 1:1 native engine
+    if (cfg.era === 'classic') {
+      const { launchClassicBoxhead } = await import('./classic/engine.js');
+      activeApp = await launchClassicBoxhead({
+        version: ver === '4' || ver === '5' ? ver : '3',
+        canvas,
+        overlay,
+      });
+    } else {
+      const { launchNightmareBoxhead } = await import('./nightmare/engine.js');
+      activeApp = await launchNightmareBoxhead({
+        version: ver === '6' || ver === '7' || ver === 'xmas' ? ver : '6',
+        canvas,
+        overlay,
+      });
+    }
+    window.__boxheadApp = activeApp;
+  </script>
+</body>
+</html>

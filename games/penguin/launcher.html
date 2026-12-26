@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>企鹅弹射 — Crazy Penguin Catapult</title>
+  <link rel="stylesheet" href="penguin-ui.css?v=1" />
+</head>
+<body>
+  <header class="pg-topbar">
+    <div class="pg-group">
+      <a href="../../index.html" class="pg-pill">← 返回游戏大厅</a>
+      <span class="pg-title">企鹅弹射 — Crazy Penguin Catapult</span>
+    </div>
+    <div class="pg-group">
+      <button type="button" class="pg-pill amber" id="pg-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="pg-pill" id="pg-audio-btn">🔊 音效开</button>
+      <button type="button" class="pg-pill" id="pg-help-btn">⌨ 操作说明</button>
+      <button type="button" class="pg-pill" id="pg-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="pg-wrap">
+    <div class="pg-stage" id="pg-stage">
+      <canvas id="pg-canvas" width="550" height="500"></canvas>
+      <div class="pg-overlay" id="pg-overlay"></div>
+      <div class="pg-modal-wrap" id="pg-help-modal" hidden>
+        <div class="pg-card">
+          <h3>操作说明 · CRAZY PENGUIN CATAPULT</h3>
+          <p><b>阶段 1 — 弹射 (Catapult)</b>：企鹅落在摆动弹弓上时按 <b>Space / 左键</b> 发射，穿过冰墙缺口（穿过火焰环变火企鹅，撞笼子救伙伴！）</p>
+          <p><b>阶段 2 — 俯冲轰炸 (Diving)</b>：过墙企鹅横飞过北极熊冰堡上方，按 <b>Space / 左键</b> 垂直俯冲砸碎冰块击倒全部北极熊！</p>
+          <p><b>Esc / P</b>：暂停或返回极地地图</p>
+          <button type="button" class="pg-btn primary" id="pg-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startPenguin } from './penguin_engine.js?v=1';
+    const hm = document.getElementById('pg-help-modal');
+    document.getElementById('pg-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('pg-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('pg-fs-btn').onclick = () => {
+      const el = document.getElementById('pg-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__pgApi = await startPenguin({
+      canvas: document.getElementById('pg-canvas'),
+      overlay: document.getElementById('pg-overlay'),
+      unlockBtn: document.getElementById('pg-unlock-btn'),
+      audioBtn: document.getElementById('pg-audio-btn'),
+    });
+  </script>
+</body>
+</html>

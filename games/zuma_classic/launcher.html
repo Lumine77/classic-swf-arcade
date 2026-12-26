@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>经典祖玛 — Zuma Classic</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#ca8a04;--accent-hi:#fde047;--bg:#14120c;--bar:#211d12;--border:#574b27;--ratio:1.2885;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">经典祖玛 — ZUMA CLASSIC</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 祖玛指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="670" height="520"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>祖玛指南 · 经典石蛙弹珠三消</h3>
+          <p><b>瞄准与换球</b>：移动<b>鼠标</b>旋转中央阿兹特克石蛙 · <b>左键</b> 射出彩珠 · <b>右键 / Space</b> 切换石蛙嘴中与背上的双色预备球！</p>
+          <p><b>连锁三消</b>：凑齐 <b>3 颗及以上同色弹珠</b>立即消除，并触发连锁回吸 Combo！在彩珠滚入金色骷髅洞前清光整条轨道即通关！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">启动神庙</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startZuma } from './engine.js?v=1';
+    window.__gameApi = await startZuma({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

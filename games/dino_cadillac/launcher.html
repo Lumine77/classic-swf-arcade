@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>恐龙快打 — Cadillacs and Dinosaurs</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#16a34a;--accent-hi:#86efac;--bg:#111712;--bar:#19231b;--border:#345239;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">恐龙快打 — CADILLACS & DINOSAURS</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 出招指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="640" height="480"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>出招指南 · 恐龙快打 (Cadillacs & Dinosaurs)</h3>
+          <p><b>P1</b>：<b>WASD</b> 移动 · <b>J</b> 连拳/拾取武器烤肉 · <b>K</b> 跳跃飞踢 · <b>L</b> 耗血保命旋风绝招</p>
+          <p><b>P2</b>：<b>方向键</b> 移动 · <b>1</b> 连拳/拾取 · <b>2</b> 跳跃飞踢 · <b>3</b> 保命绝招</p>
+          <p><b>经典元素</b>：小黄帽穆斯塔法高速飞踢、拾取冲锋枪/散弹枪与大块烤肉，击败盗猎者、暴走迅猛龙与关底恐龙 Boss！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">街头清版</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startDinoCadillac } from './engine.js?v=1';
+    window.__gameApi = await startDinoCadillac({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

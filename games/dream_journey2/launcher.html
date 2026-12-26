@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>造梦西游 2 — Dream Journey II</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#e59224;--accent-hi:#ffe09c;--bg:#13110e;--bar:#1e1913;--border:#523e24;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">造梦西游 2 · 十殿阎罗篇</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 仙术说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="640" height="480"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作与仙术 · 造梦西游 2</h3>
+          <p><b>移动与战斗</b>：<b>A/D</b> 移动 · <b>K / W</b> 跳跃 · <b>J</b> 普通连击 · <b>H</b> 饮用回血仙丹</p>
+          <p><b>三大绝学</b>：<b>U</b> 烈焰闪/玄冰破/圣盾 · <b>I</b> 升龙斩/水魔爆/战争怒吼 · <b>O</b> 火魔斩/九环圣经/旋滚球 (高伤清场)</p>
+          <p><b>系统</b>：击败阴兵获得灵魂升级，BOSS 掉落上品装备，闯过鬼门关直至轮回殿！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">斩妖除魔</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startDreamJourney2 } from './engine.js?v=1';
+    window.__gameApi = await startDreamJourney2({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

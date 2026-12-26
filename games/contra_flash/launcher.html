@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魂斗罗双打 — Contra Flash Edition</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#dc2626;--accent-hi:#fca5a5;--bg:#0d131a;--bar:#161f29;--border:#4a2b2b;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">魂斗罗双打 — CONTRA CLASSIC</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 3命经典</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="600" height="450"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作说明 · 魂斗罗双打 (CONTRA)</h3>
+          <p><b>1P 蓝战士 (Bill)</b>：<b>WASD</b> 八方向移动/瞄准/趴下 · <b>J</b> 射击 · <b>K</b> 跳跃（<b>S+K</b> 下落）</p>
+          <p><b>2P 红战士 (Lance)</b>：<b>方向键</b> 八方向移动瞄准 · <b>1 / Numpad1</b> 射击 · <b>2 / Numpad2</b> 跳跃</p>
+          <p><b>经典弹药飞囊</b>：<b>S</b> 五向散弹 · <b>M</b> 高速连发机枪 · <b>L</b> 穿透激光 · <b>F</b> 螺旋火焰弹 · 顶栏可一键开启「30命秘籍」！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开始突袭</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startContra } from './engine.js?v=1';
+    window.__gameApi = await startContra({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

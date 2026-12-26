@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>世界上最难的游戏 2 — World's Hardest Game 2</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#2563eb;--accent-hi:#93c5fd;--bg:#0f141e;--bar:#162033;--border:#314975;--ratio:1.4;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">世界上最难的游戏 2 — WORLD'S HARDEST GAME 2</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 过关规则</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="700" height="500"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>过关规则 · 世界上最难的游戏 2 (v2.0)</h3>
+          <p><b>极速微操</b>：使用 <b>WASD / 方向键</b> 控制红色小方块零延迟移动！碰触任意蓝色巡逻球即瞬间归零重来并累加死亡次数！</p>
+          <p><b>二代招牌机关</b>：先收集场上全部<b>金色硬币</b>与<b>绿色钥匙</b>开启绿色封锁门，再抵达对岸绿色安全区即过关！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">接受折磨</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startHardestGame2 } from './engine.js?v=1';
+    window.__gameApi = await startHardestGame2({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>是男人就下 100 层 — NS-SHAFT</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#dc2626;--accent-hi:#fca5a5;--bg:#0c1120;--bar:#151d36;--border:#344473;--ratio:1.0769;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">是男人就下 100 层 — NS-SHAFT CLASSIC</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 踏板说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="560" height="520"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>踏板图鉴 · 是男人就下 100 层 (NS-SHAFT)</h3>
+          <p><b>控制</b>：仅需 <b>←/→ 或 A/D</b> 左右跑动控制小人不断向下坠落！切勿撞上顶部尖刺或掉入无底深渊！</p>
+          <p><b>5 种经典踏板</b>：<b>石板</b>(踩稳+1血) · <b>尖刺板</b>(踩上-4血) · <b>弹簧板</b>(弹起冲高) · <b>左/右传送带</b>(自动推滑) · <b>翻转脆板</b>(踩上即塌)！挑战下潜 100 层！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">挑战百层</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startDown100 } from './engine.js?v=1';
+    window.__gameApi = await startDown100({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

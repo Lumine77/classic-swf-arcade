@@ -1,0 +1,269 @@
+/* Fireboy & Watergirl Authentic Temple UI Overlay Styles */
+
+.fb-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  color: #f4efe3;
+  font-family: 'Chakra Petch', 'Noto Sans SC', sans-serif;
+  overflow: hidden;
+}
+
+.fb-title-screen {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+  padding: 28px;
+}
+
+.fb-theme-forest {
+  background: radial-gradient(circle at 50% 35%, #3d3922 0%, #1c1a11 72%, #110f0a 100%);
+}
+
+.fb-theme-light {
+  background: radial-gradient(circle at 50% 35%, #343025 0%, #181a24 72%, #0e1017 100%);
+}
+
+.fb-theme-ice {
+  background: radial-gradient(circle at 50% 35%, #1d3c52 0%, #0e1f2c 72%, #08121a 100%);
+}
+
+.fb-theme-crystal {
+  background: radial-gradient(circle at 50% 35%, #1d3644 0%, #121b26 72%, #0a1017 100%);
+}
+
+.fb-logo-fire {
+  color: #ff6233;
+  text-shadow: 0 3px 0 #701908, 0 0 18px rgba(255, 98, 51, 0.45);
+}
+
+.fb-logo-water {
+  color: #4cc2ff;
+  text-shadow: 0 3px 0 #0a4268, 0 0 18px rgba(76, 194, 255, 0.45);
+}
+
+.fb-main-title {
+  font-size: clamp(28px, 4.5vw, 40px);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  line-height: 1.08;
+}
+
+.fb-sub-title {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #e8cf72;
+  text-transform: uppercase;
+}
+
+.fb-btn {
+  padding: 11px 28px;
+  border-radius: 7px;
+  border: 2px solid #e8cf72;
+  background: linear-gradient(180deg, #4b432c 0%, #2a2518 100%);
+  color: #fff6d6;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s, filter 0.12s;
+}
+
+.fb-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.16);
+}
+
+.fb-btn.small {
+  padding: 5px 12px;
+  font-size: 12px;
+  border-width: 1.5px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.fb-btn.accent {
+  background: linear-gradient(180deg, #d94f26 0%, #982810 100%);
+  border-color: #ffd570;
+}
+
+/* Interactive Temple Level Map */
+.fb-map-screen {
+  padding: 12px 16px;
+  gap: 8px;
+}
+
+.fb-map-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 5;
+}
+
+.fb-map-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border: 2px solid rgba(232, 207, 114, 0.35);
+  border-radius: 8px;
+  background: rgba(8, 10, 12, 0.35);
+  overflow: hidden;
+}
+
+.fb-map-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fb-node-group {
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.fb-node-group:hover .fb-node-shape {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.fb-node-locked {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.fb-map-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 11px;
+  color: #ccc4b2;
+}
+
+.fb-leg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 4px;
+  vertical-align: middle;
+  border: 1px solid #fff;
+}
+
+/* In-Game HUD Top Bar */
+.fb-hud-top {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.fb-hud-pill {
+  pointer-events: auto;
+  background: rgba(14, 15, 18, 0.8);
+  border: 1px solid rgba(232, 207, 114, 0.4);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.fb-hud-btn {
+  pointer-events: auto;
+  background: rgba(18, 20, 24, 0.84);
+  border: 1px solid rgba(232, 207, 114, 0.45);
+  border-radius: 5px;
+  color: #fff6d6;
+  font-family: 'Chakra Petch', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  cursor: pointer;
+}
+
+.fb-hud-btn:hover {
+  background: #d94f26;
+  border-color: #ffd570;
+}
+
+/* Modal */
+.fb-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 9, 12, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 35;
+}
+
+.fb-modal {
+  background: #1a1b20;
+  border: 2px solid #e8cf72;
+  border-radius: 10px;
+  padding: 20px 24px;
+  width: 90%;
+  max-width: 390px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72);
+}
+
+.fb-modal h2 {
+  font-size: 24px;
+  color: #e8cf72;
+  letter-spacing: 0.06em;
+}
+
+.fb-stat-grid {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 10px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fb-rank-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto;
+  border-radius: 10px;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #fff;
+  box-shadow: 0 0 22px rgba(232, 207, 114, 0.5);
+}
+
+.fb-rank-badge span {
+  transform: rotate(-45deg);
+  font-size: 28px;
+  font-weight: 900;
+  color: #111;
+}
+
+.fb-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>坦克战队 — Tank Squad (Minions)</title>
+  <link rel="stylesheet" href="tanksquad-ui.css?v=2" />
+</head>
+<body>
+  <header class="ts-topbar">
+    <div class="ts-group">
+      <a href="../../index.html" class="ts-pill">← 返回游戏大厅</a>
+      <span class="ts-title">坦克战队 — Minions / Tank Squad</span>
+    </div>
+    <div class="ts-group">
+      <button type="button" class="ts-pill amber" id="ts-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="ts-pill" id="ts-audio-btn">🔊 音效开</button>
+      <button type="button" class="ts-pill" id="ts-help-btn">⌨ 操作说明</button>
+      <button type="button" class="ts-pill" id="ts-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="ts-wrap">
+    <div class="ts-stage" id="ts-stage">
+      <canvas id="ts-canvas" width="700" height="500"></canvas>
+      <div class="ts-overlay" id="ts-overlay"></div>
+      <div class="ts-modal-wrap" id="ts-help-modal" hidden>
+        <div class="ts-card">
+          <h3>操作说明 · TANK SQUAD (MINIONS)</h3>
+          <p><b>WASD / 方向键</b>：直接驾驶当前选中的英雄坦克</p>
+          <p><b>鼠标左键 / 右键地面</b>：点击移动与集火目标（支持小地图定位）</p>
+          <p><b>1 / 2 / 3</b>：切换小队中的 3 辆英雄坦克（1v1 模式下控制单车）</p>
+          <p><b>Q / F / E</b>：释放英雄的 3 项主动/被动技能（击杀获金币自动升级）</p>
+          <p><b>B</b>：在己方基地旁快速维修 · <b>Esc / P</b>：暂停或返回菜单</p>
+          <button type="button" class="ts-btn primary" id="ts-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startTankSquad } from './tanksquad_engine.js?v=1';
+    const hm = document.getElementById('ts-help-modal');
+    document.getElementById('ts-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('ts-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('ts-fs-btn').onclick = () => {
+      const el = document.getElementById('ts-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__tsApi = await startTankSquad({
+      canvas: document.getElementById('ts-canvas'),
+      overlay: document.getElementById('ts-overlay'),
+      unlockBtn: document.getElementById('ts-unlock-btn'),
+      audioBtn: document.getElementById('ts-audio-btn'),
+    });
+  </script>
+</body>
+</html>

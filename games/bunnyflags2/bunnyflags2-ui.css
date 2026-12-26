@@ -1,0 +1,61 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #141a13; color: #f2efe4; font-family: 'Segoe UI', 'Noto Sans SC', system-ui, sans-serif; overflow: hidden; }
+.bf-topbar {
+  height: 44px; padding: 0 14px; background: #1d261b; border-bottom: 1px solid #3c4d38;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.bf-group { display: flex; align-items: center; gap: 8px; }
+.bf-title { font-weight: 700; font-size: 14px; color: #f0b243; }
+.bf-pill {
+  background: #283525; color: #e8e6da; border: 1px solid #485c44; border-radius: 5px;
+  padding: 5px 10px; font-size: 12px; cursor: pointer; text-decoration: none; font-weight: 600;
+}
+.bf-pill:hover { background: #344530; }
+.bf-pill.amber { border-color: #c78b2a; color: #f5c663; background: #2d2617; }
+.bf-pill.amber.active { background: #c78b2a; color: #161209; }
+.bf-wrap {
+  height: calc(100vh - 44px); display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 45%, #243022 0%, #10150f 100%);
+}
+.bf-stage {
+  position: relative; width: min(94vw, calc((100vh - 68px) * 1.3333)); aspect-ratio: 4 / 3;
+  border: 2px solid #4e634a; border-radius: 6px; overflow: hidden; background: #354d30;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+#bf-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+.bf-overlay { position: absolute; inset: 0; pointer-events: none; }
+.bf-screen {
+  pointer-events: auto; position: absolute; inset: 0; padding: 20px 26px;
+  display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(180deg, rgba(16, 22, 15, 0.90) 0%, rgba(12, 17, 12, 0.95) 100%);
+}
+.bf-logo { font-size: 30px; font-weight: 900; letter-spacing: 2px; color: #f6f2e4; }
+.bf-logo small { display: block; font-size: 12px; color: #f0b243; font-weight: 600; letter-spacing: 1px; margin-top: 2px; }
+.bf-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bf-chip {
+  background: #212c1f; border: 1px solid #465b42; color: #dce0d4; border-radius: 4px;
+  padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.bf-chip.active { background: #c94a38; border-color: #f08675; color: #fff; }
+.bf-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.bf-card-opt {
+  background: #1d261b; border: 1px solid #42553e; border-radius: 5px; padding: 9px 10px;
+  cursor: pointer; font-size: 11px; color: #cbd4c7;
+}
+.bf-card-opt.active { border-color: #f0b243; background: #293322; }
+.bf-card-opt b { display: block; font-size: 12px; color: #f6f2e4; margin-bottom: 2px; }
+.bf-btn {
+  background: #283525; color: #ede8da; border: 1px solid #4f664a; border-radius: 5px;
+  padding: 9px 18px; font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.bf-btn.primary { background: #d48926; border-color: #f5c35d; color: #161008; }
+.bf-modal-wrap {
+  position: absolute; inset: 0; background: rgba(8, 12, 8, 0.80); pointer-events: auto;
+  display: flex; align-items: center; justify-content: center; z-index: 20;
+}
+.bf-modal-wrap[hidden] { display: none; }
+.bf-card {
+  background: #1d261b; border: 2px solid #d48926; border-radius: 6px; padding: 18px 22px;
+  max-width: 440px; width: 92%; display: flex; flex-direction: column; gap: 9px; font-size: 13px; line-height: 1.5;
+}
+.bf-card h3 { color: #f5c35d; font-size: 15px; }

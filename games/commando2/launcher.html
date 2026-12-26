@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>二战前线 2 — Commando 2</title>
+  <link rel="stylesheet" href="commando2-ui.css?v=1" />
+</head>
+<body>
+  <header class="c2-topbar">
+    <div class="c2-group">
+      <a href="../../index.html" class="c2-pill">← 返回游戏大厅</a>
+      <span class="c2-title">二战前线 2 — Commando 2</span>
+    </div>
+    <div class="c2-group">
+      <button type="button" class="c2-pill amber" id="c2-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="c2-pill" id="c2-audio-btn">🔊 音效开</button>
+      <button type="button" class="c2-pill" id="c2-help-btn">⌨ 操作说明</button>
+      <button type="button" class="c2-pill" id="c2-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="c2-wrap">
+    <div class="c2-stage" id="c2-stage">
+      <canvas id="c2-canvas" width="590" height="400"></canvas>
+      <div class="c2-overlay" id="c2-overlay"></div>
+      <div class="c2-modal-wrap" id="c2-help-modal" hidden>
+        <div class="c2-card">
+          <h3>操作说明 · COMMANDO 2</h3>
+          <p><b>A / D 或 ← / →</b>：左右移动 · <b>W / ↑</b>：跳跃 · <b>S / ↓</b>：下蹲</p>
+          <p><b>鼠标瞄准 + 左键</b>：360° 射击</p>
+          <p><b>Q / E 或 1–6</b>：切换装备栏 6 把武器（共 36 把原版武器！）</p>
+          <p><b>Space / F</b>：投掷手雷 · <b>P / Esc</b>：暂停</p>
+          <button type="button" class="c2-btn primary" id="c2-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startCommando2 } from './commando2_engine.js?v=2';
+    const hm = document.getElementById('c2-help-modal');
+    document.getElementById('c2-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('c2-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('c2-fs-btn').onclick = () => {
+      const el = document.getElementById('c2-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__c2Api = await startCommando2({
+      canvas: document.getElementById('c2-canvas'),
+      overlay: document.getElementById('c2-overlay'),
+      unlockBtn: document.getElementById('c2-unlock-btn'),
+      audioBtn: document.getElementById('c2-audio-btn'),
+    });
+  </script>
+</body>
+</html>

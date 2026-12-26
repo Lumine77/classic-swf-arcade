@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>士兵突袭 — Commando Rush</title>
+  <link rel="stylesheet" href="soldierassault-ui.css?v=1" />
+</head>
+<body>
+  <header class="sa-topbar">
+    <div class="sa-group">
+      <a href="../../index.html" class="sa-pill">← 返回游戏大厅</a>
+      <span class="sa-title">士兵突袭 — Commando Rush</span>
+    </div>
+    <div class="sa-group">
+      <button type="button" class="sa-pill amber" id="sa-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="sa-pill" id="sa-audio-btn">🔊 音效开</button>
+      <button type="button" class="sa-pill" id="sa-help-btn">⌨ 操作说明</button>
+      <button type="button" class="sa-pill" id="sa-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="sa-wrap">
+    <div class="sa-stage" id="sa-stage">
+      <canvas id="sa-canvas" width="680" height="520"></canvas>
+      <div class="sa-overlay" id="sa-overlay"></div>
+      <div class="sa-modal-wrap" id="sa-help-modal" hidden>
+        <div class="sa-card">
+          <h3>操作说明 · COMMANDO ASSAULT</h3>
+          <p><b>A / D 或 ← / →</b>：左右移动 · <b>W / ↑</b>：跳跃 · <b>S / ↓</b>：下蹲</p>
+          <p><b>鼠标瞄准 + 左键</b>：360° 射击 · <b>R</b>：装弹</p>
+          <p><b>Space / G</b>：投掷手雷 · <b>1 / 2 / 3</b>：切换主/重/特武器</p>
+          <p><b>4 / 5 / 6</b>：召唤援军（突击兵 / 重甲兵 / 战车）</p>
+          <p><b>B</b>：打开战场补给箱（回血/补弹/买护甲）· <b>Esc / P</b>：暂停</p>
+          <button type="button" class="sa-btn primary" id="sa-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startSoldierAssault } from './soldierassault_engine.js?v=2';
+    const hm = document.getElementById('sa-help-modal');
+    document.getElementById('sa-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('sa-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('sa-fs-btn').onclick = () => {
+      const el = document.getElementById('sa-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__saApi = await startSoldierAssault({
+      canvas: document.getElementById('sa-canvas'),
+      overlay: document.getElementById('sa-overlay'),
+      unlockBtn: document.getElementById('sa-unlock-btn'),
+      audioBtn: document.getElementById('sa-audio-btn'),
+    });
+  </script>
+</body>
+</html>

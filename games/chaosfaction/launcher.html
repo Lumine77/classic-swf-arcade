@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>疯狂小人战斗合集 — Classic SWF Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/game-shell.css" />
+  <link rel="stylesheet" href="chaosfaction-ui.css" />
+</head>
+<body>
+  <div class="shell-layout cf-shell">
+    <header class="shell-topbar cf-topbar">
+      <a href="../../index.html" class="shell-back" id="btn-back-arcade">← 返回游戏大厅</a>
+      <span class="shell-title" id="shell-game-title">疯狂小人战斗</span>
+
+      <nav class="shell-ver-bar" aria-label="切换疯狂小人战斗版本">
+        <a href="?ver=1" class="ver-pill" data-ver="1" id="switch-ver-1">1代 · The Fight for Glorton</a>
+        <a href="?ver=2" class="ver-pill" data-ver="2" id="switch-ver-2">2代 · Chaos Faction 2</a>
+      </nav>
+
+      <div class="shell-tools">
+        <button type="button" class="tool-btn cf-unlock-btn" id="btn-unlock-all" title="切换全解锁/经典进度模式">🔒 经典进度</button>
+        <button type="button" class="tool-btn" id="btn-mute">🔊 音效开</button>
+        <button type="button" class="tool-btn" id="btn-controls-help">⌨ 操作说明</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <main class="shell-stage" id="shell-stage">
+      <div class="stage-frame cf-stage-frame" id="stage-frame">
+        <canvas id="game-canvas" width="800" height="600"></canvas>
+        <div id="ui-overlay"></div>
+      </div>
+    </main>
+
+    <aside class="controls-drawer hidden" id="controls-drawer"></aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const ver = params.get('ver') === '1' ? '1' : '2';
+
+    const META = {
+      '1': {
+        title: '疯狂小人战斗 — The Fight for Glorton',
+        w: 600, h: 400,
+        help: `<h3>The Fight for Glorton（疯狂小人战斗 1）操作</h3>
+          <p><b>P1</b>：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 移动/二段跳/下落，<kbd>J</kbd> 拳击，<kbd>K</kbd> 必杀特技，<kbd>Shift</kbd> 防护罩（按住缩减）</p>
+          <p><b>P2</b>：<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 移动，<kbd>Num 0</kbd>（或 <kbd>,</kbd>）拳击，<kbd>Num 1</kbd>（或 <kbd>.</kbd>）特技，<kbd>Num 2</kbd>（或 <kbd>/</kbd>）防护罩</p>
+          <p><b>规则</b>：大乱斗百分比击飞机制（<b>%</b> 越高飞得越远！）；支持 <b>Quick Fight</b>、<b>Endurance Test</b>、<b>One on One</b>、<b>VS Mode</b> 及 <b>4 张地图</b>。</p>
+          <p><b>通用</b>：<kbd>P</kbd> / <kbd>Esc</kbd> 暂停</p>`,
+      },
+      '2': {
+        title: '疯狂小人战斗 2 — Chaos Faction 2',
+        w: 800, h: 600,
+        help: `<h3>Chaos Faction 2（疯狂小人战斗 2）操作</h3>
+          <p><b>1P 单人默认</b>：<kbd>←</kbd><kbd>→</kbd> 移动，<kbd>↑</kbd> 二段跳，<kbd>↓</kbd> 蹲防（空中为<b>重踩 Stomp</b>），<kbd>↓</kbd>+<kbd>←/→</kbd> 翻滚，<kbd>Z</kbd> 攻击1（拳/开火），<kbd>X</kbd> 攻击2（踢/特技），空中 <kbd>Z+X</kbd> 侧踢，<kbd>D</kbd> 丢弃武器，<kbd>T</kbd> 嘲讽，<kbd>Space</kbd>/<kbd>P</kbd> 暂停</p>
+          <p><b>2P 同屏</b>：P1 <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> + <kbd>J</kbd>/<kbd>K</kbd>/<kbd>L</kbd>，P2 <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> + <kbd>Num1</kbd>/<kbd>2</kbd>/<kbd>3</kbd>（或 <kbd>Z</kbd>/<kbd>X</kbd>/<kbd>D</kbd>）</p>
+          <p><b>特色</b>：15 关战役（含 Zone 1–3 与 Boss 战）、6 人死斗（含 <b>Plunger 夺马桶塞</b>）、生存模式、<b>42 角色定制</b>、<b>45 把武器开关</b>、<b>20 项成就</b> 及 <b>自定义关卡编辑器</b>！</p>`,
+      },
+    };
+
+    const cfg = META[ver];
+    document.title = `${cfg.title} — Classic SWF Arcade`;
+    document.getElementById('shell-game-title').textContent = cfg.title;
+    document.querySelectorAll('.ver-pill').forEach((el) => {
+      if (el.dataset.ver === ver) el.classList.add('active');
+    });
+
+    const unlockBtn = document.getElementById('btn-unlock-all');
+    if (ver === '1') {
+      unlockBtn.style.display = 'none';
+    } else {
+      const syncUnlock = (val) => {
+        unlockBtn.textContent = val ? '🔓 全解锁' : '🔒 经典进度';
+        unlockBtn.classList.toggle('unlocked', val);
+      };
+      syncUnlock(localStorage.getItem('cf2_unlock_all') === '1');
+      unlockBtn.addEventListener('click', () => {
+        const next = localStorage.getItem('cf2_unlock_all') !== '1';
+        localStorage.setItem('cf2_unlock_all', next ? '1' : '0');
+        syncUnlock(next);
+        if (window.__cfApp?.setUnlockAll) window.__cfApp.setUnlockAll(next);
+      });
+    }
+
+    const drawer = document.getElementById('controls-drawer');
+    drawer.innerHTML = cfg.help;
+    document.getElementById('btn-controls-help').addEventListener('click', () => drawer.classList.toggle('hidden'));
+
+    const canvas = document.getElementById('game-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+    const shellStage = document.getElementById('shell-stage');
+    const overlay = document.getElementById('ui-overlay');
+
+    canvas.width = cfg.w;
+    canvas.height = cfg.h;
+
+    function fitStage() {
+      const pad = 16;
+      const availW = Math.max(320, shellStage.clientWidth - pad);
+      const availH = Math.max(240, shellStage.clientHeight - pad);
+      const scale = Math.min(availW / cfg.w, availH / cfg.h);
+      const rw = Math.floor(cfg.w * scale);
+      const rh = Math.floor(cfg.h * scale);
+      stageFrame.style.width = `${rw}px`;
+      stageFrame.style.height = `${rh}px`;
+      canvas.style.width = `${rw}px`;
+      canvas.style.height = `${rh}px`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) stageFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.();
+    });
+
+    const muteBtn = document.getElementById('btn-mute');
+    let activeApp = null;
+    function syncMute(m) { muteBtn.textContent = m ? '🔇 音效关' : '🔊 音效开'; }
+    syncMute(localStorage.getItem('arcade_muted') === '1');
+    muteBtn.addEventListener('click', () => {
+      if (activeApp?.sound) syncMute(activeApp.sound.toggleMute());
+    });
+
+    if (ver === '1') {
+      const { launchGlorton } = await import('./cf1_engine.js');
+      activeApp = await launchGlorton({ canvas, overlay });
+    } else {
+      const { launchChaosFaction2 } = await import('./cf2_engine.js');
+      activeApp = await launchChaosFaction2({ canvas, overlay });
+    }
+    window.__cfApp = activeApp;
+  </script>
+</body>
+</html>

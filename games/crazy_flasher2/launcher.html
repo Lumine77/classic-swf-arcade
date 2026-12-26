@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>闪客快打 2 — Crazy Flasher 2</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#d94a38;--accent-hi:#ff9685;--bg:#161211;--bar:#211917;--border:#4a3733;--ratio:1.7143;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">闪客快打 2 — Crazy Flasher 2</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="600" height="350"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作说明 · 闪客快打 2 (CRAZY FLASHER 2)</h3>
+          <p><b>W / A / S / D</b>：2.5D 街头四方向移动</p>
+          <p><b>J / B</b>：拳脚连招与开枪（靠近武器/补给箱自动拾取）</p>
+          <p><b>K / N</b>：跳跃与飞踢 · <b>L / M</b>：释放闪客必杀技（消耗怒气）</p>
+          <p><b>Q</b>：切换空手 / 匕首 / 手枪 / 霰弹枪 · <b>Esc / P</b>：暂停</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开打！</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startCrazyFlasher2 } from './engine.js?v=1';
+    window.__gameApi = await startCrazyFlasher2({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

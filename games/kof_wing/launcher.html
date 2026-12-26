@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>拳皇 WING v1.3 — KOF Wing</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#d93829;--accent-hi:#ff9685;--bg:#141214;--bar:#1e191c;--border:#4a3538;--ratio:1.3608;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">拳皇 WING v1.3 — KOF Wing</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 出招表</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="660" height="485"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>出招表 · 拳皇 WING v1.3</h3>
+          <p><b>P1</b>：<b>A/D</b> 移动 · <b>W</b> 跳 · <b>S</b> 防御 · <b>J</b> 轻拳连击 · <b>K</b> 重踢 · <b>L</b> 紧急回避翻滚</p>
+          <p><b>U</b> 必杀波动/升龙 · <b>I</b> 超必杀 (1气) · <b>O / W+I</b> MAX 隐藏超必杀 (3气)</p>
+          <p><b>P2</b>：<b>←/→/↑/↓</b> 移动防御 · <b>1</b> 拳 · <b>2</b> 踢 · <b>3</b> 闪避 · <b>4</b> 必杀 · <b>5</b> 超必杀</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">READY GO!</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startKofWing } from './engine.js?v=1';
+    window.__gameApi = await startKofWing({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

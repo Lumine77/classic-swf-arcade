@@ -1,0 +1,16 @@
+{
+  "bgm_diving": "bgm_diving.mp3",
+  "win": "win.mp3",
+  "hitwall": "hitwall.mp3",
+  "firering": "firering.mp3",
+  "bounce": "bounce.mp3",
+  "bearhit": "bearhit.mp3",
+  "bgm_popup": "bgm_popup.mp3",
+  "cage": "cage.mp3",
+  "explosion": "explosion.mp3",
+  "bgm_catapult": "bgm_catapult.mp3",
+  "swing": "swing.mp3",
+  "twins": "twins.mp3",
+  "fly": "fly.mp3",
+  "fall": "fall.mp3"
+}

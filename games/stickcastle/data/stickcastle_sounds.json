@@ -1,0 +1,14 @@
+{
+  "menu": "menu.mp3",
+  "grenade": "grenade.mp3",
+  "duck": "duck.mp3",
+  "shot1": "shot1.mp3",
+  "shot2": "shot2.mp3",
+  "kick": "kick.mp3",
+  "splash": "splash.mp3",
+  "jump": "jump.mp3",
+  "complete": "complete.mp3",
+  "buzzer": "buzzer.mp3",
+  "ring": "ring.mp3",
+  "explosion": "explosion.mp3"
+}

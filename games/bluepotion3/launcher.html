@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>蓝色药水 3 第二部 — Test Subject Arena II</title>
+  <link rel="stylesheet" href="bluepotion3-ui.css?v=1" />
+</head>
+<body>
+  <header class="bp-topbar">
+    <div class="bp-group">
+      <a href="../../index.html" class="bp-pill">← 返回游戏大厅</a>
+      <span class="bp-title">蓝色药水 3 第二部 — Test Subject Arena II</span>
+    </div>
+    <div class="bp-group">
+      <button type="button" class="bp-pill amber" id="bp-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="bp-pill" id="bp-audio-btn">🔊 音效开</button>
+      <button type="button" class="bp-pill" id="bp-help-btn">⌨ 操作说明</button>
+      <button type="button" class="bp-pill" id="bp-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="bp-wrap">
+    <div class="bp-stage" id="bp-stage">
+      <canvas id="bp-canvas" width="550" height="550"></canvas>
+      <div class="bp-overlay" id="bp-overlay"></div>
+      <div class="bp-modal-wrap" id="bp-help-modal" hidden>
+        <div class="bp-card">
+          <h3>操作说明 · TEST SUBJECT ARENA II</h3>
+          <p><b>P1</b>：<b>A / D</b> 移动 · <b>W</b> 跳跃 · <b>Q / F</b> 发射酵素武器</p>
+          <p><b>P2</b>：<b>← / →</b> 移动 · <b>↑</b> 跳跃 · <b>Enter / /</b> 发射武器</p>
+          <p><b>边界穿梭门 (Wrap Edge)</b>：走进蓝色穿梭边界会瞬移至对面！</p>
+          <p><b>Esc / P</b>：暂停或返回选人界面</p>
+          <button type="button" class="bp-btn primary" id="bp-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startBluePotion3 } from './bluepotion3_engine.js?v=1';
+    const hm = document.getElementById('bp-help-modal');
+    document.getElementById('bp-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('bp-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('bp-fs-btn').onclick = () => {
+      const el = document.getElementById('bp-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__bpApi = await startBluePotion3({
+      canvas: document.getElementById('bp-canvas'),
+      overlay: document.getElementById('bp-overlay'),
+      unlockBtn: document.getElementById('bp-unlock-btn'),
+      audioBtn: document.getElementById('bp-audio-btn'),
+    });
+  </script>
+</body>
+</html>

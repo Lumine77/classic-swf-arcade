@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泡泡坦克 3 — Bubble Tanks 3</title>
+  <link rel="stylesheet" href="bt3-ui.css?v=1" />
+</head>
+<body>
+  <header class="bt-topbar">
+    <div class="bt-group">
+      <a href="../../index.html" class="bt-pill">← 返回游戏大厅</a>
+      <span class="bt-title">泡泡坦克 3 — Bubble Tanks 3</span>
+    </div>
+    <div class="bt-group">
+      <button type="button" class="bt-pill teal" id="bt-unlock-btn">🔒 经典进化</button>
+      <button type="button" class="bt-pill" id="bt-audio-btn">🔊 音效开</button>
+      <button type="button" class="bt-pill" id="bt-help-btn">⌨ 操作说明</button>
+      <button type="button" class="bt-pill" id="bt-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="bt-wrap">
+    <div class="bt-stage" id="bt-stage">
+      <canvas id="bt-canvas" width="550" height="450"></canvas>
+      <div class="bt-overlay" id="bt-overlay"></div>
+      <div class="bt-modal-wrap" id="bt-help-modal" hidden>
+        <div class="bt-card">
+          <h3>操作说明 · BUBBLE TANKS 3</h3>
+          <p><b>WASD / 方向键</b>：自由移动泡泡坦克</p>
+          <p><b>鼠标瞄准 + 左键</b>：发射主炮</p>
+          <p><b>Space / 右键 / Shift</b>：释放副武器（炸弹 / 粘性炸弹 / 追踪导弹 / 无人机）</p>
+          <p><b>U 键 / 顶栏按钮</b>：打开进化树升级坦克形态（9 种职业分支）</p>
+          <p><b>玩法</b>：击毁敌方泡泡坦克吸收泡泡升级！穿过泡泡边界前往外圈更强泡泡场；被击倒时会被推回上一圈安全区，而非直接结束。</p>
+          <button type="button" class="bt-btn primary" id="bt-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startBubbleTanks3 } from './bt3_engine.js?v=2';
+    const hm = document.getElementById('bt-help-modal');
+    document.getElementById('bt-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('bt-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('bt-fs-btn').onclick = () => {
+      const el = document.getElementById('bt-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__bt3Api = await startBubbleTanks3({
+      canvas: document.getElementById('bt-canvas'),
+      overlay: document.getElementById('bt-overlay'),
+      unlockBtn: document.getElementById('bt-unlock-btn'),
+      audioBtn: document.getElementById('bt-audio-btn'),
+    });
+  </script>
+</body>
+</html>

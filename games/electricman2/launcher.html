@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>电人 2 — Electricman 2 HS</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#e8b838;--accent-hi:#ffe07d;--bg:#161510;--bar:#211e16;--border:#4d452e;--ratio:1.6;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">电人 2 — Electricman 2 HS</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="640" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作说明 · ELECTRICMAN 2 HS</h3>
+          <p><b>← / →</b>：左右移动 · <b>↓</b>：后滚翻闪避</p>
+          <p><b>A / S / D</b>：普通 拳击 / 飞踢 / 擒拿摔投</p>
+          <p><b>Q / W / E</b>：<b>慢动作子弹时间</b> 电拳 / 旋风踢 / 雷电背摔（消耗电量，自动恢复！）</p>
+          <p><b>Esc / P</b>：暂停</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">进入锦标赛！</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startElectricman2 } from './engine.js?v=1';
+    window.__gameApi = await startElectricman2({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

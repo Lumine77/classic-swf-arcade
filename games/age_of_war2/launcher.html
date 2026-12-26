@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>战争进化史 2 — Age of War 2</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#b45309;--accent-hi:#fcd34d;--bg:#16120e;--bar:#241c14;--border:#594326;--ratio:1.5;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">战争进化史 2 — AGE OF WAR 2</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 时代指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="720" height="480"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>文明演进指南 · 战争进化史 2</h3>
+          <p><b>出兵与炮塔</b>：点击顶栏按钮或按 <b>1 / 2 / 3</b> 派遣本时代轻步兵、远程兵与重装巨兽；按 <b>4</b> 架设/升级基地防御炮台！</p>
+          <p><b>文明进化与绝招</b>：击杀敌军积累 <b>XP 经验</b>，满足条件按 <b>E</b> 跨入下一文明（原始→埃及→中世纪→现代→未来机甲）！按 <b>Space</b> 释放全屏时代终极绝招！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开启纪元</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startAgeOfWar2 } from './engine.js?v=1';
+    window.__gameApi = await startAgeOfWar2({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>经典涂鸦跳跃 — Doodle Jump Flash</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#16a34a;--accent-hi:#86efac;--bg:#141712;--bar:#1e241b;--border:#3e5236;--ratio:0.75;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">经典涂鸦跳跃 — DOODLE JUMP v2.4</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="420" height="560"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作指南 · 经典涂鸦跳跃 (Doodle Jump)</h3>
+          <p><b>移动与穿屏</b>：<b>A/D 或 ←/→</b> 操控涂鸦小怪左右跳跃（触碰左右边界无缝穿屏！）</p>
+          <p><b>射击与道具</b>：<b>Space / W / 鼠标点击</b> 发射鼻球击落怪物与 UFO；踩踏<b>弹簧</b>、<b>竹蜻蜓</b>、<b>喷气背包</b>极速冲天，小心棕色一次性碎裂跳板！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">一飞冲天</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startDoodleJump } from './engine.js?v=1';
+    window.__gameApi = await startDoodleJump({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

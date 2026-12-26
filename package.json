@@ -1,0 +1,13 @@
+{
+  "name": "classic-swf-arcade",
+  "version": "1.0.0",
+  "description": "100% native HTML5/Canvas ports of 61 classic Flash SWF games (29 Google Drive originals + 32 flash.homes classics)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "license": "MIT"
+}

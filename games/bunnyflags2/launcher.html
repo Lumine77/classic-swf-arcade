@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>兔子旗飘扬 2 — Bunny Flags 2</title>
+  <link rel="stylesheet" href="bunnyflags2-ui.css?v=1" />
+</head>
+<body>
+  <header class="bf-topbar">
+    <div class="bf-group">
+      <a href="../../index.html" class="bf-pill">← 返回游戏大厅</a>
+      <span class="bf-title">兔子旗飘扬 2 — Bunny Flags 2</span>
+    </div>
+    <div class="bf-group">
+      <button type="button" class="bf-pill amber" id="bf-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="bf-pill" id="bf-audio-btn">🔊 音效开</button>
+      <button type="button" class="bf-pill" id="bf-help-btn">⌨ 操作说明</button>
+      <button type="button" class="bf-pill" id="bf-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="bf-wrap">
+    <div class="bf-stage" id="bf-stage">
+      <canvas id="bf-canvas" width="800" height="600"></canvas>
+      <div class="bf-overlay" id="bf-overlay"></div>
+      <div class="bf-modal-wrap" id="bf-help-modal" hidden>
+        <div class="bf-card">
+          <h3>操作说明 · BUNNY FLAGS 2</h3>
+          <p><b>WASD / 方向键</b>：全方向移动 · <b>鼠标瞄准 + 左键</b>：360° 射击</p>
+          <p><b>Q / E</b>：切换已购买武器 · <b>R</b>：装弹</p>
+          <p><b>1</b>：召唤支援兔兵 ($120) · <b>2</b>：架设机枪炮塔 ($150) · <b>3</b>：布置地雷陷阱 ($80)</p>
+          <p><b>触碰掉落的红旗</b>：立即送回己方旗座 · <b>Esc / P</b>：暂停</p>
+          <button type="button" class="bf-btn primary" id="bf-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startBunnyFlags2 } from './bunnyflags2_engine.js?v=1';
+    const hm = document.getElementById('bf-help-modal');
+    document.getElementById('bf-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('bf-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('bf-fs-btn').onclick = () => {
+      const el = document.getElementById('bf-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__bfApi = await startBunnyFlags2({
+      canvas: document.getElementById('bf-canvas'),
+      overlay: document.getElementById('bf-overlay'),
+      unlockBtn: document.getElementById('bf-unlock-btn'),
+      audioBtn: document.getElementById('bf-audio-btn'),
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>守卫城堡 — Defend Your Castle</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#d97706;--accent-hi:#fde68a;--bg:#141210;--bar:#211c16;--border:#54422a;--ratio:1.375;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">守卫城堡 — DEFEND YOUR CASTLE</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="550" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作指南 · 守卫城堡 (Defend Your Castle)</h3>
+          <p><b>甩飞火柴人</b>：用<b>鼠标左键按住</b>冲向城堡的火柴人，快速<b>向上拖甩后松开</b>将其抛上高空摔落击杀！</p>
+          <p><b>日夜建设</b>：每天守城结束进入夜间商店，可修复城墙、加固耐久、招募<b>自动弓箭手</b>与<b>城墙工匠</b>，甚至按 <b>Space</b> 释放全屏爆破神术！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">守卫城门</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startCastleDefend } from './engine.js?v=1';
+    window.__gameApi = await startCastleDefend({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

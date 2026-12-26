@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>双刃战士 — Double Edged</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#c88a2e;--accent-hi:#ffd580;--bg:#16130f;--bar:#211c15;--border:#52412c;--ratio:1.375;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">双刃战士 — Double Edged (Nitrome)</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="550" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作指南 · 双刃战士 (Nitrome)</h3>
+          <p><b>P1 斯巴达红羽</b>：<b>WASD</b> 移动 · <b>G / J</b> 武器攻击/拾取 · <b>H / K</b> 跳跃 · <b>L</b> 投掷手中武器</p>
+          <p><b>P2 斯巴达蓝羽</b>：<b>方向键</b> 移动 · <b>, / 1</b> 攻击/拾取 · <b>. / 2</b> 跳跃 · <b>/ / 3</b> 投掷武器</p>
+          <p><b>玩法</b>：2.5D 横版清关，拾取长矛/巨锤/古弓与烤鸡补血，击破石柱并击败独眼巨人与赫拉克勒斯解救公主！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">出征希腊</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startDoubleEdged } from './engine.js?v=1';
+    window.__gameApi = await startDoubleEdged({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

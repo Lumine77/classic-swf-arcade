@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>战火英雄 — Strike Force Heroes</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#ea580c;--accent-hi:#fdba74;--bg:#101419;--bar:#182028;--border:#3c4d5e;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">战火英雄 — Strike Force Heroes</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 战术操作</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="800" height="600"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>战术操作 · 战火英雄 (Strike Force Heroes)</h3>
+          <p><b>移动</b>：<b>A/D</b> 奔跑 · <b>W / Space</b> 跳跃 · <b>S</b> 下蹲 / 穿透平台下落</p>
+          <p><b>射击</b>：<b>鼠标瞄准 + 左键</b> 开火 · <b>R</b> 换弹 · <b>Q / 1 / 2</b> 切换主副武器</p>
+          <p><b>连杀技</b>：连杀满能后按 <b>E</b> 释放兵种专属连杀技（全队回血/隐身暴击/导弹轰炸/钢甲护盾）！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">投入战斗</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startStrikeForce } from './engine.js?v=1';
+    window.__gameApi = await startStrikeForce({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

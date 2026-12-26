@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火柴人打羽毛球 2 — Stick Badminton 2</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#38a3dc;--accent-hi:#9de0ff;--bg:#0f1722;--bar:#172230;--border:#2d455f;--ratio:1.5023;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">火柴人打羽毛球 2 — Stick Badminton 2</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="640" height="426"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作指南 · 火柴人打羽毛球 2</h3>
+          <p><b>P1</b>：<b>A/D</b> 跑动 · <b>W</b> 起跳扣杀 · <b>S / Space</b> 挥拍击球（空中按可强力扣杀！）</p>
+          <p><b>P2 (双人对战)</b>：<b>←/→</b> 跑动 · <b>↑</b> 起跳 · <b>↓ / Enter</b> 挥拍</p>
+          <p><b>规则</b>：经典 7 分制！锦标赛依次挑战原版 7 位特色对手（Timmy → Joe → Harry → Nadia → Pirate → Robot → Champ）。</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">挥拍上场</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startStickBadminton } from './engine.js?v=1';
+    window.__gameApi = await startStickBadminton({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

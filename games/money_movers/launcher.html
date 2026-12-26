@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>老爸儿子齐越狱 — Money Movers</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#ea580c;--accent-hi:#fdba74;--bg:#10151d;--bar:#192230;--border:#3e5270;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">老爸儿子齐越狱 — MONEY MOVERS</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 双人配合</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="700" height="525"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>双人协作指南 · 老爸儿子齐越狱 (Money Movers)</h3>
+          <p><b>敏捷小弟 (矮个)</b>：<b>A/D</b> 跑动 · <b>W</b> 高跳翻越矮墙 · 钻进狭小通道踩机关开关！</p>
+          <p><b>力量大哥 (高大)</b>：<b>←/→</b> 移动 · <b>↑</b> 跳跃 · <b>↓ / Space</b> 举起并投掷木箱砸晕狱警或压住压力机关！</p>
+          <p><b>越狱目标</b>：收集每关 3 袋绿色钞票，让兄弟俩<b>同时抵达红色 EXIT 逃生门</b>即越狱成功！按 <b>R</b> 重置本关。</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">越狱行动</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startMoneyMovers } from './engine.js?v=1';
+    window.__gameApi = await startMoneyMovers({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>雷电战机 — Raiden Flash</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#2563eb;--accent-hi:#93c5fd;--bg:#090d16;--bar:#101829;--border:#253a61;--ratio:1.375;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">雷电战机 — RAIDEN FLASH</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 飞行指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="550" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>飞行指南 · 雷电战机 (Raiden Flash)</h3>
+          <p><b>操控</b>：<b>WASD / 方向键</b> 或 <b>鼠标移动</b> 驾驶战机（自动连射，按 <b>Space / B</b> 释放全屏核弹清屏）</p>
+          <p><b>武器升级</b>：击毁补给机拾取 <b>[R] 红散弹</b> / <b>[B] 蓝激光</b> / <b>[M] 追踪导弹</b>，叠加 5 级满火力！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">起飞迎敌</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startRaiden } from './engine.js?v=1';
+    window.__gameApi = await startRaiden({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

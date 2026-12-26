@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>魔塔 21 层经典版 — Magic Tower</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#b45309;--accent-hi:#fde68a;--bg:#131110;--bar:#211d18;--border:#544632;--ratio:1.3902;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">魔塔经典版 — MAGIC TOWER (胖老鼠)</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 魔塔手册</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="570" height="410"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>勇者手册 · 魔塔经典版 (Magic Tower)</h3>
+          <p><b>移动与交互</b>：<b>WASD / 方向键</b> 控制勇者在 11×11 格地牢中移动，撞击怪物自动进行零随机精确数值回合战，撞击大门消耗对应色钥匙！</p>
+          <p><b>核心法宝</b>：按 <b>L</b> 打开<b>圣光徽 (怪物手册)</b>查看本层全部怪物攻防与精确损血预测；按 <b>S</b> 打开金币/经验祭坛加点；按 <b>F</b> 使用风之罗盘在已达楼层间瞬间传送！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">勇闯魔塔</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startMagicTower } from './engine.js?v=1';
+    window.__gameApi = await startMagicTower({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

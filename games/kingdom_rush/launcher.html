@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>皇家守卫军 — Kingdom Rush</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#2563eb;--accent-hi:#93c5fd;--bg:#101712;--bar:#18241b;--border:#35523b;--ratio:1.1667;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">皇家守卫军 — KINGDOM RUSH</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 塔防指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="700" height="600"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>防御指南 · 皇家守卫军 (Kingdom Rush)</h3>
+          <p><b>建造与升级</b>：点击地图上的<b>木牌空地</b>建造四大经典塔：<b>弓箭塔 ($70)</b>、<b>兵营 ($70，派出 3 名步兵拦截敌人)</b>、<b>法师塔 ($100，破甲魔法)</b>、<b>矮人火炮 ($125，范围溅射)</b>。再次点击已建塔可升级至 Lv.3 或出售！</p>
+          <p><b>主动技能</b>：按 <b>1 / 点击天火</b> 召唤陨石火雨清场，按 <b>2 / 点击援军</b> 召唤 2 名农夫卫兵阻敌，按 <b>Space</b> 切换 2× 倍速！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">保卫王国</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startKingdomRush } from './engine.js?v=1';
+    window.__gameApi = await startKingdomRush({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

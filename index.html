@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>经典 Flash 小游戏 1:1 原生复现大厅 — Classic SWF Arcade</title>
+  <meta name="description" content="反编译原版 SWF ActionScript 源码与原始素材，100% 忠实复现全部 61 款经典 Flash 小游戏（29 款网盘原作 + 32 款 flash.homes 殿堂佳作）的原生 HTML5 游戏大厅。ALL 61 / 61 PLAYABLE!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/arcade.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">SWF</div>
+        <div>
+          <div class="brand-title">CLASSIC SWF ARCADE</div>
+          <div class="brand-sub">原版源码反编译 · 1:1 原生 HTML5 复现计划</div>
+        </div>
+      </div>
+      <div class="header-metrics">
+        <div class="metric">
+          <span class="metric-num" id="stat-ready">61</span>
+          <span class="metric-label">已 100% 复现</span>
+        </div>
+        <div class="metric-sep"></div>
+        <div class="metric">
+          <span class="metric-num" id="stat-total">61</span>
+          <span class="metric-label">总收录 SWF</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Complete 61/61 Spotlight -->
+    <section class="spotlight" aria-labelledby="hero-heading">
+      <div class="spotlight-copy">
+        <p class="eyebrow">ALL 11 BATCHES COMPLETE · 61 / 61 PLAYABLE</p>
+        <h1 id="hero-heading">全部 61 款经典 Flash 小游戏 100% 原生 HTML5 复现竣工</h1>
+        <p class="lead">
+          原网盘 29 款 + flash.homes 精选扩充 32 款（动作格斗 8 / 射击闯关 8 / 塔防策略 8 / 魔塔街机 8）共 61 款殿堂级童年回忆，全部经原版 SWF 反编译、Ruffle 实机试玩、原声提取与浏览器零报错验收！
+        </p>
+        <div class="spotlight-actions">
+          <a href="games/magic_tower/launcher.html?v=1" class="btn btn-primary" id="btn-launch-mt">
+            魔塔经典版 (Magic Tower)
+          </a>
+          <a href="games/zuma_classic/launcher.html?v=1" class="btn btn-secondary" id="btn-launch-zm">
+            经典祖玛 (Zuma)
+          </a>
+          <a href="games/kingdom_rush/launcher.html?v=1" class="btn btn-secondary" id="btn-launch-kr">
+            皇家守卫军 (Kingdom Rush)
+          </a>
+        </div>
+      </div>
+
+      <div class="lineage-panel" aria-label="僵尸危机版本演进">
+        <div class="lineage-header">
+          <span>《僵尸危机》发行演进线（按引擎年代）</span>
+          <span class="mono-tag">原版 29/29 · 动作 8/8 · 射击 8/8 · 塔防 8/8 · 魔塔街机 8/8</span>
+        </div>
+        <div class="lineage-grid" id="boxhead-lineage"></div>
+      </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="catalog-controls" aria-label="游戏筛选与搜索">
+      <div class="series-tabs" id="series-tabs" role="tablist"></div>
+      <div class="search-row">
+        <label class="search-box" for="game-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input type="search" id="game-search" placeholder="搜索中文名、英文原名、模式或引擎..." autocomplete="off" />
+        </label>
+        <div class="status-filter" role="group" aria-label="完成状态筛选">
+          <button type="button" class="filter-chip active" data-status="all" id="filter-all">全部 (61)</button>
+          <button type="button" class="filter-chip" data-status="ready" id="filter-ready">可立即游玩 (61)</button>
+          <button type="button" class="filter-chip" data-status="planned" id="filter-planned">后续批次 (0)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Cartridge Grid -->
+    <section class="catalog-section" aria-label="游戏列表">
+      <div class="catalog-grid" id="catalog-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <p>没有匹配的游戏条目，请尝试清空关键词或切换系列标签。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Classic SWF Arcade · 基于原版 SWF 反编译与实机试玩验证构建</span>
+      <span class="mono-tag">ALL 61 / 61 COMPLETE · 100% NATIVE HTML5</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/hub.js?v=6"></script>
+</body>
+</html>

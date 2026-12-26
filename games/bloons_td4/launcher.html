@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>气球塔防 4 — Bloons TD 4</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#0284c7;--accent-hi:#7dd3fc;--bg:#0f1814;--bar:#16241d;--border:#2b4f41;--ratio:1;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">气球塔防 4 — BLOONS TD 4</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 玩法指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="640" height="640"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>玩法指南 · 气球塔防 4 (Bloons TD 4)</h3>
+          <p><b>放置猴塔</b>：点击右侧商店选择猴塔（<b>飞镖猴</b>/<b>图钉塔</b>/<b>寒冰塔</b>/<b>重型大炮</b>/<b>烈焰法师</b>/<b>超人猴</b>），再点击草坪空地部署！</p>
+          <p><b>气球分层机制</b>：完整还原红→蓝→绿→黄→粉→黑→铅→陶瓷→<b>MOAB 蓝飞艇</b>分层爆破！点击已建猴塔可花费金币升级，按 <b>Space</b> 切换 2× 加速！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开始戳气球</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startBloonsTD4 } from './engine.js?v=1';
+    window.__gameApi = await startBloonsTD4({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

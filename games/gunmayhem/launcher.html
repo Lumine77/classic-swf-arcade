@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>混乱大枪战全系列 — Classic SWF Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/game-shell.css" />
+  <link rel="stylesheet" href="gunmayhem-ui.css" />
+</head>
+<body>
+  <div class="shell-layout">
+    <header class="shell-topbar">
+      <a href="../../index.html" class="shell-back" id="btn-back-arcade">← 返回游戏大厅</a>
+      <span class="shell-title" id="shell-game-title">混乱大枪战</span>
+
+      <nav class="shell-ver-bar" aria-label="切换混乱大枪战版本">
+        <a href="?ver=1" class="ver-pill" data-ver="1" id="switch-ver-1">1代 · 经典乱斗</a>
+        <a href="?ver=2" class="ver-pill" data-ver="2" id="switch-ver-2">2代 · 更多混乱</a>
+        <a href="?ver=redux" class="ver-pill" data-ver="redux" id="switch-ver-redux">新版 · Redux</a>
+      </nav>
+
+      <div class="shell-tools">
+        <button type="button" class="tool-btn" id="btn-mute">🔊 音效开</button>
+        <button type="button" class="tool-btn" id="btn-controls-help">⌨ 操作说明</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <main class="shell-stage" id="shell-stage">
+      <div class="stage-frame" id="stage-frame">
+        <canvas id="game-canvas" width="900" height="600"></canvas>
+        <div id="ui-overlay"></div>
+      </div>
+    </main>
+
+    <aside class="controls-drawer hidden" id="controls-drawer"></aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const rawVer = (params.get('ver') || '1').toLowerCase();
+    const ver = ['1', '2', 'redux'].includes(rawVer) ? rawVer : '1';
+
+    const META = {
+      '1': {
+        title: '混乱大枪战 — Gun Mayhem',
+        w: 900, h: 600,
+        help: `<h3>混乱大枪战（Gun Mayhem 1）操作</h3>
+          <p><b>P1</b>：<kbd>←</kbd><kbd>→</kbd> 移动，<kbd>↑</kbd> 二段跳，<kbd>↓</kbd> 穿平台 / 开神秘箱，<kbd>[</kbd> 或 <kbd>Z</kbd> 射击，<kbd>]</kbd> 或 <kbd>X</kbd> 手雷（蓄力投掷）</p>
+          <p><b>P2</b>：<kbd>A</kbd><kbd>D</kbd> 移动，<kbd>W</kbd> 跳跃，<kbd>S</kbd> 穿平台，<kbd>T</kbd> 射击，<kbd>Y</kbd> 手雷</p>
+          <p><b>P3</b>：小键盘 <kbd>/</kbd><kbd>7</kbd><kbd>8</kbd><kbd>9</kbd> 移动，<kbd>*</kbd> 射击，<kbd>-</kbd> 手雷</p>
+          <p><b>P4</b>：小键盘 <kbd>5</kbd><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> 移动，<kbd>0</kbd> 射击，<kbd>.</kbd> 手雷</p>
+          <p><b>通用</b>：<kbd>P</kbd> / <kbd>Esc</kbd> / <kbd>Space</kbd> 暂停对战</p>`,
+      },
+      '2': {
+        title: '混乱大枪战 2 — More Mayhem',
+        w: 900, h: 600,
+        help: `<h3>混乱大枪战 2（More Mayhem）操作</h3>
+          <p><b>P1</b>：<kbd>←</kbd><kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>↓</kbd> 穿平台 / 开神秘箱，<kbd>Z</kbd>（或 <kbd>[</kbd>）射击，<kbd>X</kbd>（或 <kbd>]</kbd>）手雷/炸药</p>
+          <p><b>P2</b>：<kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> 移动，<kbd>T</kbd> 射击，<kbd>Y</kbd> 手雷</p>
+          <p><b>P3 / P4</b>：同 1 代小键盘默认键位，亦可在菜单 <b>CONTROLS</b> 自定义改键</p>
+          <p><b>特色</b>：22 张地图（9 张新图 + 13 张重制经典图）、86 把枪械、16 关战役（支持 2P 合作）、7 场靶标竞速挑战、喷气背包与倒序枪王模式！</p>`,
+      },
+      'redux': {
+        title: '混乱枪战之生死决斗 — Gun Mayhem Redux',
+        w: 1000, h: 560,
+        help: `<h3>混乱大枪战新版（混乱枪战之生死决斗 v1.01）操作</h3>
+          <p><b>P1</b>：<kbd>←</kbd><kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃，<kbd>↓</kbd> 穿平台，<kbd>Z</kbd> 普通攻击，<kbd>X</kbd> 特殊技能（副攻击），<kbd>\\</kbd> 丢弃副武器</p>
+          <p><b>P2</b>：<kbd>A</kbd><kbd>D</kbd><kbd>W</kbd><kbd>S</kbd> 移动，<kbd>T</kbd> 普通攻击，<kbd>Y</kbd> 特殊技能，<kbd>U</kbd> 丢弃武器</p>
+          <p><b>特色</b>：100 HP + 击飞混合机制（归零引爆 KABOOM!）、10 张浮空手绘岛屿（含镜像地图）、18 把武器与专属特殊技能、金坷垃补给包（可开关 13 种武器）与夺旗模式！</p>`,
+      },
+    };
+
+    const cfg = META[ver];
+    document.title = `${cfg.title} — Classic SWF Arcade`;
+    document.getElementById('shell-game-title').textContent = cfg.title;
+    document.querySelectorAll('.ver-pill').forEach((el) => {
+      if (el.dataset.ver === ver) el.classList.add('active');
+    });
+
+    const drawer = document.getElementById('controls-drawer');
+    drawer.innerHTML = cfg.help;
+    document.getElementById('btn-controls-help').addEventListener('click', () => {
+      drawer.classList.toggle('hidden');
+    });
+
+    const canvas = document.getElementById('game-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+    const shellStage = document.getElementById('shell-stage');
+    const overlay = document.getElementById('ui-overlay');
+
+    canvas.width = cfg.w;
+    canvas.height = cfg.h;
+
+    function fitStage() {
+      const pad = 16;
+      const availW = Math.max(320, shellStage.clientWidth - pad);
+      const availH = Math.max(240, shellStage.clientHeight - pad);
+      const scale = Math.min(availW / cfg.w, availH / cfg.h);
+      const rw = Math.floor(cfg.w * scale);
+      const rh = Math.floor(cfg.h * scale);
+      stageFrame.style.width = `${rw}px`;
+      stageFrame.style.height = `${rh}px`;
+      canvas.style.width = `${rw}px`;
+      canvas.style.height = `${rh}px`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) stageFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.();
+    });
+
+    const muteBtn = document.getElementById('btn-mute');
+    let activeApp = null;
+    function syncMuteBtn(muted) {
+      muteBtn.textContent = muted ? '🔇 音效关' : '🔊 音效开';
+    }
+    syncMuteBtn(localStorage.getItem('arcade_muted') === '1');
+    muteBtn.addEventListener('click', () => {
+      if (activeApp && activeApp.sound) syncMuteBtn(activeApp.sound.toggleMute());
+    });
+
+    const { launchGunMayhem } = await import('./engine.js');
+    activeApp = await launchGunMayhem({ version: ver, canvas, overlay });
+    window.__gmApp = activeApp;
+  </script>
+</body>
+</html>

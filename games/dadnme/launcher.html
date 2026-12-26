@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>狂扁小豆豆 — Classic SWF Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/game-shell.css" />
+  <link rel="stylesheet" href="dadnme-ui.css" />
+</head>
+<body>
+  <div class="shell-layout dm-shell">
+    <header class="shell-topbar dm-topbar">
+      <a href="../../index.html" class="shell-back" id="btn-back-arcade">← 返回游戏大厅</a>
+      <span class="shell-title" id="shell-game-title">狂扁小豆豆</span>
+
+      <nav class="shell-ver-bar" aria-label="切换狂扁小豆豆版本">
+        <a href="?ver=standard" class="ver-pill" data-ver="standard" id="switch-ver-standard">原版 · Dad 'n Me</a>
+        <a href="?ver=god" class="ver-pill" data-ver="god" id="switch-ver-god">无敌版 · Full Rage</a>
+      </nav>
+
+      <div class="shell-tools">
+        <button type="button" class="tool-btn dm-jump-btn" id="btn-zone-jump">⏭ 跳关测试</button>
+        <button type="button" class="tool-btn" id="btn-mute">🔊 音效开</button>
+        <button type="button" class="tool-btn" id="btn-controls-help">⌨ 操作说明</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <main class="shell-stage" id="shell-stage">
+      <div class="stage-frame dm-stage-frame" id="stage-frame">
+        <canvas id="game-canvas" width="640" height="480"></canvas>
+        <div id="ui-overlay"></div>
+      </div>
+    </main>
+
+    <aside class="controls-drawer hidden" id="controls-drawer"></aside>
+    <aside class="dm-jump-drawer hidden" id="zone-jump-drawer">
+      <div class="dm-jump-title">跳关测试（11 大区域 · 直达 Boss）</div>
+      <div class="dm-jump-grid" id="zone-jump-grid">
+        <button type="button" data-cp="0">CP0 公园入口 · MARCUS</button>
+        <button type="button" data-cp="1">CP1 游乐场 · WILBUR</button>
+        <button type="button" data-cp="2">CP2 秋千区 · CHUK</button>
+        <button type="button" data-cp="3">CP3 足球场 · 2v2</button>
+        <button type="button" data-cp="4">CP4 公交站 · UPS卡车</button>
+        <button type="button" data-cp="5">CP5 割草机巷 · 壮汉</button>
+        <button type="button" data-cp="6">CP6 篮球场 · 灌篮</button>
+        <button type="button" data-cp="7">CP7 商店街 · ATV车手</button>
+        <button type="button" data-cp="8">CP8 贫民窟 · 忍者</button>
+        <button type="button" data-cp="9">CP9 精英ATV伏击</button>
+        <button type="button" data-cp="10" class="boss-jump">CP10 最终Boss · SUNCHIPS</button>
+      </div>
+    </aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const rawVer = (params.get('ver') || 'standard').toLowerCase();
+    const ver = rawVer === 'god' ? 'god' : 'standard';
+
+    const META = {
+      standard: {
+        title: "狂扁小豆豆 — Dad 'n Me",
+        help: `<h3>狂扁小豆豆（Dad 'n Me 原版）操作</h3>
+          <p><b>移动</b>：<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 八向走位，双击 <kbd>←←</kbd> / <kbd>→→</kbd> 疾跑冲刺（撞飞小朋友）</p>
+          <p><b>基础连招</b>：<kbd>A</kbd> 轻拳（4段：<kbd>A→A→A→A</kbd>），<kbd>S</kbd> 重拳（3段：<kbd>S→S→S</kbd>）</p>
+          <p><b>进阶连招</b>：<kbd>A→S→A</kbd> 拔刀二连斩，<kbd>A×4→S×3</kbd> 浮空七连击，<kbd>A+S</kbd> 升龙拳，倒地敌人旁 <kbd>A/S</kbd> 踩踏</p>
+          <p><b>冲刺技</b>：疾跑+<kbd>A</kbd> 飞扑冲撞，疾跑+<kbd>S</kbd> 滑行拳（再按 <kbd>S</kbd> 进入狂风旋击）</p>
+          <p><b>擒抱与道具</b>：贴近敌人自动擒抱，按 <kbd>A/S</kbd> 殴打，方向+<kbd>A</kbd> 抛投，方向+<kbd>S</kbd> 重摔（满怒触发扯骨绝杀！）；煤气罐/垃圾桶/割草机/足球/篮球按 <kbd>A</kbd> 拾取，篮球 <kbd>↑+A/S</kbd> 投篮</p>
+          <p><b>通用</b>：<kbd>P</kbd> / <kbd>Esc</kbd> 暂停与跳关</p>`,
+      },
+      god: {
+        title: "狂扁小豆豆无敌版 — Full Rage Edition",
+        help: `<h3>狂扁小豆豆无敌版（100% 原始 AS2 改版参数）</h3>
+          <p><b>无敌改动</b>：跳过标题直接开打 · 主角血量 <b>1,000,000</b>（且可锁血）· 攻击力 <b>3×</b>（15 / 24 / 33 / 45）· 初始怒气 <b>1000/100 永久满怒</b>（移速 1.5× + 烈焰黑烟光环）</p>
+          <p><b>敌方增强</b>：游乐场小Boss WILBUR（800 HP）与最终Boss SUNCHIPS（1600 HP）均为原版 <b>4×</b> 血量</p>
+          <p><b>按键说明</b>：同原版方向键 + <kbd>A</kbd> 轻拳 + <kbd>S</kbd> 重拳，双击左右冲刺；<kbd>P</kbd> / <kbd>Esc</kbd> 暂停或跳关。</p>`,
+      },
+    };
+
+    const cfg = META[ver];
+    document.title = `${cfg.title} — Classic SWF Arcade`;
+    document.getElementById('shell-game-title').textContent = cfg.title;
+    document.querySelectorAll('.ver-pill').forEach((el) => {
+      if (el.dataset.ver === ver) el.classList.add('active');
+    });
+
+    const drawer = document.getElementById('controls-drawer');
+    drawer.innerHTML = cfg.help;
+    const jumpDrawer = document.getElementById('zone-jump-drawer');
+
+    document.getElementById('btn-controls-help').addEventListener('click', () => {
+      jumpDrawer.classList.add('hidden');
+      drawer.classList.toggle('hidden');
+    });
+    document.getElementById('btn-zone-jump').addEventListener('click', () => {
+      drawer.classList.add('hidden');
+      jumpDrawer.classList.toggle('hidden');
+    });
+
+    const canvas = document.getElementById('game-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+    const shellStage = document.getElementById('shell-stage');
+    const overlay = document.getElementById('ui-overlay');
+
+    function fitStage() {
+      const pad = 16;
+      const availW = Math.max(320, shellStage.clientWidth - pad);
+      const availH = Math.max(240, shellStage.clientHeight - pad);
+      const scale = Math.min(availW / 640, availH / 480);
+      const rw = Math.floor(640 * scale);
+      const rh = Math.floor(480 * scale);
+      stageFrame.style.width = `${rw}px`;
+      stageFrame.style.height = `${rh}px`;
+      canvas.style.width = `${rw}px`;
+      canvas.style.height = `${rh}px`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) stageFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.();
+    });
+
+    const muteBtn = document.getElementById('btn-mute');
+    let activeApp = null;
+    function syncMuteBtn(muted) {
+      muteBtn.textContent = muted ? '🔇 音效关' : '🔊 音效开';
+    }
+    syncMuteBtn(localStorage.getItem('arcade_muted') === '1');
+    muteBtn.addEventListener('click', () => {
+      if (activeApp && activeApp.sound) syncMuteBtn(activeApp.sound.toggleMute());
+    });
+
+    document.getElementById('zone-jump-grid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cp]');
+      if (!btn || !activeApp) return;
+      const cp = parseInt(btn.dataset.cp, 10);
+      activeApp.jumpToCheckpoint(cp);
+      jumpDrawer.classList.add('hidden');
+      canvas.focus();
+    });
+
+    const { launchDadNMe } = await import('./engine.js');
+    activeApp = await launchDadNMe({ version: ver, canvas, overlay });
+    window.__dmApp = activeApp;
+  </script>
+</body>
+</html>

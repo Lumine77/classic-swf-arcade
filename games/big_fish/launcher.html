@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>大鱼吃小鱼 — Feeding Frenzy Flash</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#0284c7;--accent-hi:#7dd3fc;--bg:#071926;--bar:#0c293d;--border:#1d5478;--ratio:1.5;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">大鱼吃小鱼 — FEEDING FRENZY</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 海洋法则</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="750" height="500"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>海洋法则 · 大鱼吃小鱼</h3>
+          <p><b>游动与冲刺</b>：移动<b>鼠标</b>（或 <b>WASD/方向键</b>）灵动穿梭海底 · <b>左键点击 / Space</b> 发动冲刺加速瞬间吞噬鱼群！</p>
+          <p><b>食物链进化</b>：只吞噬<b>比你体型小</b>的鱼类积累成长条，经历 5 阶体型进化成为海洋霸主！小心体格比你庞大的掠食鱼与大白鲨！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">潜入深海</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startBigFish } from './engine.js?v=1';
+    window.__gameApi = await startBigFish({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

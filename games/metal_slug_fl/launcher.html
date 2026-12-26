@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>合金弹头 — Metal Slug Flash</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#ca8a04;--accent-hi:#fde047;--bg:#16130e;--bar:#241e14;--border:#574727;--ratio:1.5;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">合金弹头 — METAL SLUG FLASH</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 操作指南</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="600" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>操作指南 · 合金弹头 (Metal Slug)</h3>
+          <p><b>基础</b>：<b>A/D</b> 奔跑 · <b>W</b> 向上瞄准 · <b>K / Space</b> 跳跃 · <b>J</b> 开火 / 近战军刀 · <b>L / G</b> 投掷手雷</p>
+          <p><b>战车与人质</b>：射断白胡子人质绳索获得 <b>H (重机枪)</b> / <b>S (霰弹枪)</b> / <b>R (火箭筒)</b>！靠近 <b>SV-001 合金战车</b> 按 <b>E</b> 登车驾驶！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">MISSION START</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startMetalSlug } from './engine.js?v=1';
+    window.__gameApi = await startMetalSlug({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

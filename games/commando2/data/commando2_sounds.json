@@ -1,0 +1,18 @@
+{
+  "win": "win.mp3",
+  "lose": "lose.mp3",
+  "mg1": "mg1.mp3",
+  "empty": "empty.mp3",
+  "pistol": "pistol.mp3",
+  "grenade": "grenade.mp3",
+  "knife": "knife.mp3",
+  "bgm1": "bgm1.mp3",
+  "shotgun": "shotgun.mp3",
+  "heavy": "heavy.mp3",
+  "bgm2": "bgm2.mp3",
+  "boss_alarm": "boss_alarm.mp3",
+  "bgm3": "bgm3.mp3",
+  "bgm4": "bgm4.mp3",
+  "reload": "reload.mp3",
+  "cannon": "cannon.mp3"
+}

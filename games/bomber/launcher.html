@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轰炸机战争 — Bomber at War Arcade</title>
+  <link rel="stylesheet" href="bomber-ui.css?v=1" />
+</head>
+<body>
+  <header class="bm-topbar">
+    <div class="bm-top-left">
+      <a href="../../index.html" class="bm-pill-btn">← 返回游戏大厅</a>
+      <span class="bm-game-title" id="bm-title">轰炸机战争 — Bomber at War</span>
+      <nav class="bm-ver-switch">
+        <a href="?ver=1" id="bm-v1">1代 · WWII</a>
+        <a href="?ver=2" id="bm-v2">2代 · Modern Jets</a>
+      </nav>
+    </div>
+    <div class="bm-top-right">
+      <button type="button" class="bm-pill-btn amber" id="bm-unlock-btn" title="切换全关卡解锁与沙盒测试资金">🔒 经典进度</button>
+      <button type="button" class="bm-pill-btn" id="bm-audio-btn">🔊 音效开</button>
+      <button type="button" class="bm-pill-btn" id="bm-help-btn">⌨ 操作说明</button>
+      <button type="button" class="bm-pill-btn" id="bm-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="bm-stage-wrap">
+    <div class="bm-stage" id="bm-stage">
+      <canvas id="bm-canvas" width="640" height="480"></canvas>
+      <div class="bm-overlay" id="bm-overlay"></div>
+      <div class="bm-help-modal" id="bm-help-modal" hidden>
+        <div class="bm-help-card">
+          <h3>操作说明 · FLIGHT CONTROLS</h3>
+          <div id="bm-help-body"></div>
+          <button type="button" class="bm-btn primary" id="bm-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startBomberGame } from './bomber_engine.js?v=3';
+
+    const params = new URLSearchParams(location.search);
+    const ver = params.get('ver') === '2' ? 'b2' : 'b1';
+    document.getElementById(ver === 'b2' ? 'bm-v2' : 'bm-v1').classList.add('active');
+    document.getElementById('bm-title').textContent =
+      ver === 'b2' ? '轰炸机战争 2 — Bomber at War 2' : '轰炸机战争 — Bomber at War';
+
+    const helpBody = document.getElementById('bm-help-body');
+    helpBody.innerHTML = ver === 'b2'
+      ? `
+        <p><b>← / → 或 A / D</b>：俯仰拉升 / 俯冲转向</p>
+        <p><b>↑ / ↓ 或 W / S</b>：调整油门 Power 与 Speed</p>
+        <p><b>Space / X / J</b>：机炮扫射（青色曳光弹，注意过热条 GUN）</p>
+        <p><b>C / Ctrl / Q / K</b>：投掷炸弹 · <b>1 / 2</b> 切换弹舱</p>
+        <p><b>R / L / 鼠标左键</b>：发射制导火箭弹</p>
+        <p><b>Z / F / E</b>：释放热诱干扰弹（诱骗敌方防空导弹！）</p>
+        <p><b>M / P / Esc</b>：暂停 · <b>G</b>：切换鼠标跟随飞行</p>`
+      : `
+        <p><b>← / → 或 A / D</b>：俯仰拉升 / 俯冲转向</p>
+        <p><b>↑ / ↓ 或 W / S</b>：调整油门 Power 与 Speed（过慢会失速）</p>
+        <p><b>Space / X / J</b>：前向机炮扫射（注意 GUN 过热条）</p>
+        <p><b>C / Ctrl / Z / Q / K</b>：投掷炸弹 · <b>1 / 2 / 3</b> 切换 3 个弹舱</p>
+        <p><b>M / P / Esc</b>：暂停 · <b>G</b>：切换鼠标跟随飞行</p>
+        <p>提示：保护蓝色友军 / 战俘营目标（第 15、18 关）；击毁黄色 TARGET 主目标通关！</p>`;
+
+    const helpModal = document.getElementById('bm-help-modal');
+    document.getElementById('bm-help-btn').onclick = () => { helpModal.hidden = false; };
+    document.getElementById('bm-help-close').onclick = () => { helpModal.hidden = true; };
+
+    document.getElementById('bm-fs-btn').onclick = () => {
+      const el = document.getElementById('bm-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+
+    const api = await startBomberGame({
+      ver,
+      canvas: document.getElementById('bm-canvas'),
+      overlay: document.getElementById('bm-overlay'),
+      unlockBtn: document.getElementById('bm-unlock-btn'),
+      audioBtn: document.getElementById('bm-audio-btn'),
+    });
+    window.__bomberApi = api;
+  </script>
+</body>
+</html>

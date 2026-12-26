@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>森林冰火人全系列 — Classic SWF Arcade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/game-shell.css" />
+  <link rel="stylesheet" href="fireboy-ui.css" />
+</head>
+<body>
+  <div class="shell-layout">
+    <header class="shell-topbar">
+      <a href="../../index.html" class="shell-back" id="btn-back-arcade">← 返回游戏大厅</a>
+      <span class="shell-title" id="shell-game-title">森林冰火人</span>
+
+      <nav class="shell-ver-bar" aria-label="切换森林冰火人版本">
+        <a href="?ver=1" class="ver-pill" data-ver="1" id="switch-ver-1">1代 · 森林神殿</a>
+        <a href="?ver=2" class="ver-pill" data-ver="2" id="switch-ver-2">2代 · 光明神殿</a>
+        <a href="?ver=3" class="ver-pill" data-ver="3" id="switch-ver-3">3代 · 冰火中文版</a>
+        <a href="?ver=4" class="ver-pill" data-ver="4" id="switch-ver-4">4代 · 水晶神殿</a>
+      </nav>
+
+      <div class="shell-tools">
+        <button type="button" class="tool-btn" id="btn-mute">🔊 音效开</button>
+        <button type="button" class="tool-btn" id="btn-controls-help">⌨ 操作说明</button>
+        <button type="button" class="tool-btn" id="btn-fullscreen">⛶ 全屏</button>
+      </div>
+    </header>
+
+    <main class="shell-stage" id="shell-stage">
+      <div class="stage-frame" id="stage-frame">
+        <canvas id="game-canvas" width="640" height="480"></canvas>
+        <div id="ui-overlay"></div>
+      </div>
+    </main>
+
+    <aside class="controls-drawer hidden" id="controls-drawer"></aside>
+  </div>
+
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const rawVer = params.get('ver') || '1';
+    const ver = ['1', '2', '3', '4'].includes(rawVer) ? rawVer : '1';
+
+    const META = {
+      '1': {
+        title: '森林冰火人 1 — Forest Temple',
+        w: 640, h: 480,
+        help: `<h3>森林冰火人 1（森林神殿）操作</h3>
+          <p><b>火娃 Fireboy</b>：<kbd>←</kbd><kbd>→</kbd> 移动，<kbd>↑</kbd> 跳跃（避开水池与绿毒池）</p>
+          <p><b>冰娃 Watergirl</b>：<kbd>A</kbd><kbd>D</kbd> 移动，<kbd>W</kbd> 跳跃（避开火池与绿毒池）</p>
+          <p><b>通用</b>：<kbd>R</kbd> 快速重开本关，<kbd>P</kbd>/<kbd>Esc</kbd> 暂停</p>`,
+      },
+      '2': {
+        title: '森林冰火人 2 — Light Temple',
+        w: 640, h: 480,
+        help: `<h3>森林冰火人 2（光明神殿）操作</h3>
+          <p><b>火娃</b>：<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd> · <b>冰娃</b>：<kbd>A</kbd><kbd>D</kbd><kbd>W</kbd></p>
+          <p><b>镜面机关</b>：靠近旋转镜子按 <kbd>↓</kbd>/<kbd>S</kbd> 旋转镜面角度，推动滑块镜反射光线触发光感开关！</p>
+          <p><b>通用</b>：<kbd>R</kbd> 重开，<kbd>P</kbd> 暂停</p>`,
+      },
+      '3': {
+        title: '森林冰火人 3 — 冰火中文版',
+        w: 800, h: 600,
+        help: `<h3>森林冰火人 3（冰火中文版）操作</h3>
+          <p><b>火娃</b>：<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd> · <b>冰娃</b>：<kbd>A</kbd><kbd>D</kbd><kbd>W</kbd></p>
+          <p><b>特色机关</b>：冰面打滑惯性、黑暗关卡开灯开关（靠近按下或踩踏）、传送带、大风风机与巨石！</p>
+          <p><b>通用</b>：<kbd>R</kbd> 重开，<kbd>P</kbd> 暂停</p>`,
+      },
+      '4': {
+        title: '森林冰火人 4 — Crystal Temple',
+        w: 640, h: 480,
+        help: `<h3>森林冰火人 4（水晶神殿）操作</h3>
+          <p><b>火娃</b>：<kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd> · <b>冰娃</b>：<kbd>A</kbd><kbd>D</kbd><kbd>W</kbd></p>
+          <p><b>水晶传送门</b>：成对白/黑水晶传送门可瞬间传送角色、箱子、球体与光线！</p>
+          <p><b>通用</b>：<kbd>R</kbd> 重开，<kbd>P</kbd> 暂停</p>`,
+      },
+    };
+
+    const cfg = META[ver];
+    document.title = `${cfg.title} — Classic SWF Arcade`;
+    document.getElementById('shell-game-title').textContent = cfg.title;
+    document.querySelectorAll('.ver-pill').forEach((el) => {
+      if (el.dataset.ver === ver) el.classList.add('active');
+    });
+
+    const drawer = document.getElementById('controls-drawer');
+    drawer.innerHTML = cfg.help;
+    document.getElementById('btn-controls-help').addEventListener('click', () => {
+      drawer.classList.toggle('hidden');
+    });
+
+    const canvas = document.getElementById('game-canvas');
+    const stageFrame = document.getElementById('stage-frame');
+    const shellStage = document.getElementById('shell-stage');
+    const overlay = document.getElementById('ui-overlay');
+
+    canvas.width = cfg.w;
+    canvas.height = cfg.h;
+
+    function fitStage() {
+      const pad = 16;
+      const availW = Math.max(320, shellStage.clientWidth - pad);
+      const availH = Math.max(240, shellStage.clientHeight - pad);
+      const scale = Math.min(availW / cfg.w, availH / cfg.h);
+      const rw = Math.floor(cfg.w * scale);
+      const rh = Math.floor(cfg.h * scale);
+      stageFrame.style.width = `${rw}px`;
+      stageFrame.style.height = `${rh}px`;
+      canvas.style.width = `${rw}px`;
+      canvas.style.height = `${rh}px`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      if (!document.fullscreenElement) stageFrame.requestFullscreen?.().catch(() => {});
+      else document.exitFullscreen?.();
+    });
+
+    const muteBtn = document.getElementById('btn-mute');
+    let activeApp = null;
+    function syncMuteBtn(muted) {
+      muteBtn.textContent = muted ? '🔇 音效关' : '🔊 音效开';
+    }
+    syncMuteBtn(localStorage.getItem('arcade_muted') === '1');
+    muteBtn.addEventListener('click', () => {
+      if (activeApp && activeApp.sound) syncMuteBtn(activeApp.sound.toggleMute());
+    });
+
+    const { launchFireboy } = await import('./engine.js');
+    activeApp = await launchFireboy({ version: ver, canvas, overlay });
+    window.__fireboyApp = activeApp;
+  </script>
+</body>
+</html>

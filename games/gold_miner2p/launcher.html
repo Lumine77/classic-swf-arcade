@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黄金矿工双人版 — Gold Miner 2P</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#eab308;--accent-hi:#fef08a;--bg:#19140b;--bar:#292011;--border:#614d22;--ratio:1.375;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">黄金矿工双人版 — GOLD MINER 2P</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 挖矿说明</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="550" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>挖矿说明 · 黄金矿工双人版</h3>
+          <p><b>1P 矿工</b>：按 <b>S / 鼠标点击</b> 发射摇摆抓钩 · 按 <b>W</b> 扔出炸药炸掉抓到的重石块！</p>
+          <p><b>2P 矿工 (双人合作)</b>：按 <b>↓</b> 发射抓钩 · 按 <b>↑</b> 扔出炸药！</p>
+          <p><b>宝藏与道具</b>：大金块 ($500 重)、钻石 ($600 轻)、问号幸运袋、炸药桶 (触碰引爆周围！)；过关后商店购买大力水、炸药、钻石抛光水！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开挖黄金</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startGoldMiner } from './engine.js?v=1';
+    window.__gameApi = await startGoldMiner({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

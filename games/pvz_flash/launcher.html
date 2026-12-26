@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>植物大战僵尸 — Plants vs. Zombies Flash</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#16a34a;--accent-hi:#86efac;--bg:#101c11;--bar:#182b1a;--border:#355939;--ratio:1.5385;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">植物大战僵尸 — PLANTS vs. ZOMBIES</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 庭院图鉴</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="800" height="520"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>庭院图鉴 · 植物大战僵尸 (PvZ Flash)</h3>
+          <p><b>收集阳光</b>：点击天降或向日葵产出的金色阳光 (+25)！选择顶部植物卡片点击 5×9 草坪格种植。</p>
+          <p><b>经典阵容</b>：<b>向日葵 (50)</b> · <b>豌豆射手 (100)</b> · <b>坚果墙 (50)</b> · <b>寒冰射手 (175 减速)</b> · <b>双发射手 (200)</b> · <b>樱桃炸弹 (150 3×3 秒杀)</b> · <b>铁铲</b> 铲除植物！每路左侧配备最后防线除草机！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">僵尸要来啦!</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startPvzFlash } from './engine.js?v=1';
+    window.__gameApi = await startPvzFlash({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

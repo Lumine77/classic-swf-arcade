@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火柴人狙击战 4 — Stick Squad 4</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#b91c1c;--accent-hi:#fca5a5;--bg:#0f1115;--bar:#191d24;--border:#4a2b2b;--ratio:1.6667;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">火柴人狙击战 4 — STICK SQUAD 4</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 狙击手册</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="800" height="480"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>狙击手册 · 火柴人狙击战 4 (Stick Squad 4)</h3>
+          <p><b>瞄准射击</b>：移动<b>鼠标</b>操控高倍狙击镜 · <b>左键</b> 开枪 · <b>按住 Shift / 右键</b> 屏息稳镜消除呼吸晃动 · <b>R</b> 换弹</p>
+          <p><b>任务准则</b>：切勿误伤蓝衣平民！瞄准头颅达成 <b>HEADSHOT</b> 获得双倍赏金，在军火库升级消音狙击枪与稳镜配件。</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">架枪就位</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startStickSniper } from './engine.js?v=1';
+    window.__gameApi = await startStickSniper({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

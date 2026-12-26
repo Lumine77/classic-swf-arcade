@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>泡泡堂 — Bomb It 6</title>
+  <link rel="stylesheet" href="bnb-ui.css?v=1" />
+</head>
+<body>
+  <header class="bn-topbar">
+    <div class="bn-group">
+      <a href="../../index.html" class="bn-pill">← 返回游戏大厅</a>
+      <span class="bn-title">泡泡堂 — Bomb It 6</span>
+    </div>
+    <div class="bn-group">
+      <button type="button" class="bn-pill" id="bn-audio-btn">🔊 音效开</button>
+      <button type="button" class="bn-pill" id="bn-help-btn">⌨ 操作说明</button>
+      <button type="button" class="bn-pill" id="bn-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="bn-wrap">
+    <div class="bn-stage" id="bn-stage">
+      <canvas id="bn-canvas" width="700" height="510"></canvas>
+      <div class="bn-overlay" id="bn-overlay"></div>
+      <div class="bn-modal-wrap" id="bn-help-modal" hidden>
+        <div class="bn-card">
+          <h3>操作说明 · BOMB IT 6</h3>
+          <p><b>P1</b>：<b>WASD</b> 移动 · <b>Space</b> 放炸弹 / 使用特殊武器</p>
+          <p><b>P2 (双人)</b>：<b>方向键 ↑↓←→</b> 移动 · <b>Enter / Num0</b> 放炸弹</p>
+          <p><b>5 大模式</b>：街机清场 / 淘汰竞赛 / 生存躲避 / 占领绿区 / 收集金币</p>
+          <p><b>道具与坐骑</b>：+炸弹、+威力、+速度、护盾、推弹、喷火器/冰冻/火箭，以及汽车/青蛙/飞马坐骑！</p>
+          <button type="button" class="bn-btn primary" id="bn-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startBombIt } from './bnb_engine.js?v=1';
+    const hm = document.getElementById('bn-help-modal');
+    document.getElementById('bn-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('bn-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('bn-fs-btn').onclick = () => {
+      const el = document.getElementById('bn-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__bnbApi = await startBombIt({
+      canvas: document.getElementById('bn-canvas'),
+      overlay: document.getElementById('bn-overlay'),
+      audioBtn: document.getElementById('bn-audio-btn'),
+    });
+  </script>
+</body>
+</html>

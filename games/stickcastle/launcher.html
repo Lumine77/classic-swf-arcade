@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火柴人领军守城 — Territory War</title>
+  <link rel="stylesheet" href="stickcastle-ui.css?v=2" />
+</head>
+<body>
+  <header class="sc-topbar">
+    <div class="sc-group">
+      <a href="../../index.html" class="sc-pill">← 返回游戏大厅</a>
+      <span class="sc-title">火柴人领军守城 — Territory War</span>
+    </div>
+    <div class="sc-group">
+      <button type="button" class="sc-pill amber" id="sc-unlock-btn">🔒 经典进度</button>
+      <button type="button" class="sc-pill" id="sc-audio-btn">🔊 音效开</button>
+      <button type="button" class="sc-pill" id="sc-help-btn">⌨ 操作说明</button>
+      <button type="button" class="sc-pill" id="sc-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="sc-wrap">
+    <div class="sc-stage" id="sc-stage">
+      <canvas id="sc-canvas" width="650" height="500"></canvas>
+      <div class="sc-overlay" id="sc-overlay"></div>
+      <div class="sc-modal-wrap" id="sc-help-modal" hidden>
+        <div class="sc-card">
+          <h3>操作说明 · TERRITORY WAR</h3>
+          <p><b>A / D 或 ← / →</b>：移动当前回合火柴人（受行动体力限制）</p>
+          <p><b>W / ↑</b>：跳跃翻越台阶与弹坑</p>
+          <p><b>1 步枪 (Rifle)</b>：鼠标瞄准 + 点击开火（高准度击退）</p>
+          <p><b>2 手雷 (Grenade)</b>：瞄准后按住 <b>Space / 鼠标</b> 蓄力松开抛投，可炸出真实弹坑！</p>
+          <p><b>3 飞脚 (Boot)</b>：贴身强力踢飞敌人坠海 · <b>Esc / P</b>：暂停</p>
+          <button type="button" class="sc-btn primary" id="sc-help-close">知道了</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startStickCastle } from './stickcastle_engine.js?v=1';
+    const hm = document.getElementById('sc-help-modal');
+    document.getElementById('sc-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('sc-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('sc-fs-btn').onclick = () => {
+      const el = document.getElementById('sc-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__scApi = await startStickCastle({
+      canvas: document.getElementById('sc-canvas'),
+      overlay: document.getElementById('sc-overlay'),
+      unlockBtn: document.getElementById('sc-unlock-btn'),
+      audioBtn: document.getElementById('sc-audio-btn'),
+    });
+  </script>
+</body>
+</html>

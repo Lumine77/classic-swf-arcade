@@ -1,0 +1,22 @@
+{
+  "bgm_menu": "bgm_menu.mp3",
+  "flag": "flag.mp3",
+  "wave": "wave.mp3",
+  "tower": "tower.mp3",
+  "victory": "victory.mp3",
+  "freeze": "freeze.mp3",
+  "burst": "burst.mp3",
+  "m16": "m16.mp3",
+  "level_up": "level_up.mp3",
+  "knife": "knife.mp3",
+  "chopper": "chopper.mp3",
+  "mortar": "mortar.mp3",
+  "sniper": "sniper.mp3",
+  "mg": "mg.mp3",
+  "pistol": "pistol.mp3",
+  "nuke": "nuke.mp3",
+  "bgm_game": "bgm_game.mp3",
+  "bgm_map": "bgm_map.mp3",
+  "heal": "heal.mp3",
+  "mine": "mine.mp3"
+}

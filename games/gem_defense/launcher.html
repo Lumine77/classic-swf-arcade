@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宝石防御 — GemCraft Defense</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#0d9488;--accent-hi:#5eead4;--bg:#0d1414;--bar:#142121;--border:#2b4c4c;--ratio:1.3333;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">宝石防御 — GEMCRAFT DEFENSE</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 宝石合成</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="800" height="600"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>合成秘籍 · 宝石防御 (GemCraft)</h3>
+          <p><b>建塔与造宝石</b>：先在右侧选<b>「建防御塔 (100魔)」</b>放置空塔，再选 6 种元素宝石（<b>黄暴击/绿剧毒/蓝冰缓/橙溅射/青连锁/红吸血</b>，60魔）点击空塔直接镶嵌！</p>
+          <p><b>核心精髓·宝石合成</b>：选中任意元素宝石点击<b>已镶嵌宝石的塔</b>，即可消耗魔力与原宝石<b>熔炼合成高阶双属性神石 (Grade 2 → 6+)</b>，伤害与特效倍增！</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开启法阵</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startGemDefense } from './engine.js?v=1';
+    window.__gameApi = await startGemDefense({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

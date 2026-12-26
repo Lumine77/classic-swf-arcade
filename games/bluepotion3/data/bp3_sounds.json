@@ -1,0 +1,10 @@
+{
+  "shoot": "shoot.wav",
+  "hit": "hit.mp3",
+  "jump": "jump.mp3",
+  "pickup": "pickup.mp3",
+  "explode": "explode.mp3",
+  "win": "win.mp3",
+  "select": "select.mp3",
+  "ko": "ko.mp3"
+}

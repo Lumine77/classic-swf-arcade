@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>死神 VS 火影 1.7 — Bleach vs Naruto</title>
+  <link rel="stylesheet" href="../../css/game_shell.css?v=1" />
+  <style>:root{--accent:#e07b24;--accent-hi:#ffc978;--bg:#111014;--bar:#1b181f;--border:#4a392d;--ratio:1.5;}</style>
+</head>
+<body>
+  <header class="ag-topbar">
+    <div class="ag-group">
+      <a href="../../index.html" class="ag-pill">← 返回游戏大厅</a>
+      <span class="ag-title">死神 VS 火影 1.7 — BLEACH vs NARUTO</span>
+    </div>
+    <div class="ag-group">
+      <button type="button" class="ag-pill amber" id="ag-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="ag-pill" id="ag-audio-btn">🔊 音效开</button>
+      <button type="button" class="ag-pill" id="ag-help-btn">⌨ 出招表</button>
+      <button type="button" class="ag-pill" id="ag-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="ag-wrap">
+    <div class="ag-stage" id="ag-stage">
+      <canvas id="ag-canvas" width="600" height="400"></canvas>
+      <div class="ag-overlay" id="ag-overlay"></div>
+      <div class="ag-modal-wrap" id="ag-help-modal" hidden>
+        <div class="ag-card">
+          <h3>出招表 · 死神 VS 火影 1.7 (5DPLAY)</h3>
+          <p><b>P1</b>：<b>A/D</b> 移动 · <b>K</b> 跳跃 · <b>S</b> 防御 · <b>J</b> 近战三连击 · <b>U</b> 远程灵压/忍术 · <b>L</b> 瞬步闪避</p>
+          <p><b>I</b> 必杀奥义 (1气) · <b>W+I</b> 卍解/尾兽超大招 (3气) · <b>O</b> 召唤辅助角色支援</p>
+          <p><b>P2</b>：<b>←/→</b> 移动 · <b>2</b> 跳 · <b>↓</b> 防御 · <b>1</b> 普攻 · <b>4</b> 远程 · <b>3</b> 瞬步 · <b>5</b> 大招 · <b>6</b> 辅助</p>
+          <button type="button" class="ag-btn primary" id="ag-help-close">开始对决</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    import { startBvn } from './engine.js?v=1';
+    window.__gameApi = await startBvn({
+      canvas: document.getElementById('ag-canvas'),
+      overlay: document.getElementById('ag-overlay'),
+      unlockBtn: document.getElementById('ag-unlock-btn'),
+      audioBtn: document.getElementById('ag-audio-btn'),
+    });
+  </script>
+</body>
+</html>

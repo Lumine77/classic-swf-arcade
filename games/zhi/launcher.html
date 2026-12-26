@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>止 — One Piece vs Naruto</title>
+  <link rel="stylesheet" href="zhi-ui.css?v=1" />
+</head>
+<body>
+  <header class="zh-topbar">
+    <div class="zh-group">
+      <a href="../../index.html" class="zh-pill">← 返回游戏大厅</a>
+      <span class="zh-title">止 — 海贼 vs 火影 (One Piece vs Naruto)</span>
+    </div>
+    <div class="zh-group">
+      <button type="button" class="zh-pill amber" id="zh-unlock-btn">🔒 经典模式</button>
+      <button type="button" class="zh-pill" id="zh-audio-btn">🔊 音效开</button>
+      <button type="button" class="zh-pill" id="zh-help-btn">⌨ 出招表</button>
+      <button type="button" class="zh-pill" id="zh-fs-btn">⛶ 全屏</button>
+    </div>
+  </header>
+
+  <main class="zh-wrap">
+    <div class="zh-stage" id="zh-stage">
+      <canvas id="zh-canvas" width="640" height="480"></canvas>
+      <div class="zh-overlay" id="zh-overlay"></div>
+      <div class="zh-modal-wrap" id="zh-help-modal" hidden>
+        <div class="zh-card">
+          <h3>出招表 · 止 (ONE PIECE vs NARUTO)</h3>
+          <p><b>P1</b>：<b>A / D</b> 移动 · <b>S</b> 防御 · <b>K</b> 跳跃/二段跳</p>
+          <p><b>J</b> 三段连击（<b>W+J</b> 升空击 / <b>S+J</b> 重扫）· <b>L</b> 瞬移闪避</p>
+          <p><b>U</b> 远程气波 · <b>I</b> 小必杀 (1格气) · <b>W+I</b> 终极奥义 (3格气·特写切入!)</p>
+          <p><b>P2</b>：<b>← / →</b> 移动 · <b>↓</b> 防御 · <b>2</b> 跳 · <b>1</b> 普攻 · <b>3</b> 瞬移 · <b>4</b> 远程 · <b>5 / ↑+5</b> 必杀（支持小键盘与主键盘数字键）</p>
+          <p><b>Esc / P</b>：暂停</p>
+          <button type="button" class="zh-btn primary" id="zh-help-close">开打！</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { startZhi } from './zhi_engine.js?v=1';
+    const hm = document.getElementById('zh-help-modal');
+    document.getElementById('zh-help-btn').onclick = () => { hm.hidden = false; };
+    document.getElementById('zh-help-close').onclick = () => { hm.hidden = true; };
+    document.getElementById('zh-fs-btn').onclick = () => {
+      const el = document.getElementById('zh-stage');
+      if (!document.fullscreenElement) el.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    };
+    window.__zhApi = await startZhi({
+      canvas: document.getElementById('zh-canvas'),
+      overlay: document.getElementById('zh-overlay'),
+      unlockBtn: document.getElementById('zh-unlock-btn'),
+      audioBtn: document.getElementById('zh-audio-btn'),
+    });
+  </script>
+</body>
+</html>
